@@ -38,7 +38,8 @@ Tick the box when a step is committed.
 - [x] Contact (contact cards, WhatsApp enquiry form, showroom map)
 - [x] FAQ (14 Q&As, accordion, FAQPage schema)
 - [x] About (story, values, process, showroom, CTA)
-- [ ] Custom, Gallery, Ad landing page template
+- [x] Gallery (17 real install photos, masonry + zoom)
+- [ ] Custom, Ad landing page template
 
 ## Step 6: Sanity CMS
 - [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook

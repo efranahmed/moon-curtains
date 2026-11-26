@@ -72,6 +72,15 @@ export const gallery: GalleryItem[] = [
     width: 1200,
     height: 539,
   },
+  // Category cover photos (also real installs), shown on the full /gallery page.
+  { src: "/images/categories/wave-curtains.webp", alt: "Ivory wave curtains on a ceiling track in a Dubai villa", caption: "Wave curtains", width: 1126, height: 1500 },
+  { src: "/images/categories/sheer-curtains.webp", alt: "White sheer curtains with a pelmet in a bright living room", caption: "Sheer curtains", width: 1200, height: 539 },
+  { src: "/images/categories/blackout-sheer-curtains.webp", alt: "Beige blackout curtains with sheer and tiebacks in a tall room", caption: "Blackout & sheer", width: 1126, height: 1500 },
+  { src: "/images/categories/classic-royal-curtains.webp", alt: "Champagne velvet curtains with tassel trim in a classic majlis", caption: "Classic & royal", width: 1125, height: 1500 },
+  { src: "/images/categories/swag-valance-curtains.webp", alt: "Swag and valance curtains with embroidered sheer and chandelier", caption: "Swag & valance", width: 1200, height: 539 },
+  { src: "/images/categories/majlis-curtains.webp", alt: "Beige and grey sheer curtains around a curved majlis window", caption: "Majlis curtains", width: 576, height: 1281 },
+  { src: "/images/categories/pinch-pleat-curtains.webp", alt: "Mocha pinch pleat curtains with white sheer in a living room", caption: "Pinch pleat", width: 1200, height: 539 },
+  { src: "/images/categories/vertical-blinds.webp", alt: "White vertical blinds covering a tall office window", caption: "Vertical blinds", width: 576, height: 1281 },
 ];
 
 export const featuredGallery = gallery.filter((g) => g.featured);
