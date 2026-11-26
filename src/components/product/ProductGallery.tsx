@@ -3,26 +3,43 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { ProductImage } from "@/types";
+import { HoverZoom } from "@/components/ui/HoverZoom";
+import { ZoomInIcon } from "@/components/ui/Icons";
+import { Lightbox } from "@/components/ui/Lightbox";
 
 // Main photo + thumbnails. The first image is the LCP element, so it gets priority.
 // 4:3 on mobile so the name, price and Order button are visible without scrolling.
+// Desktop: hover shows a round magnifier. Click/tap opens the full-screen Lightbox (zoom + swipe).
 export function ProductGallery({ images }: { images: ProductImage[] }) {
   const [active, setActive] = useState(0);
+  const [viewer, setViewer] = useState<number | null>(null);
   const current = images[active] ?? images[0];
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-line sm:aspect-[4/5]">
-        <Image
-          key={current.src}
-          src={current.src}
-          alt={current.alt}
-          fill
-          priority={active === 0}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
-        />
-      </div>
+      <button
+        type="button"
+        onClick={() => setViewer(active)}
+        aria-label={`Open photo full screen: ${current.alt}`}
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+      >
+        <HoverZoom src={current.src} className="aspect-[4/3] sm:aspect-[4/5]">
+          <Image
+            key={current.src}
+            src={current.src}
+            alt={current.alt}
+            fill
+            priority={active === 0}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </HoverZoom>
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-brand shadow">
+          <ZoomInIcon className="h-4 w-4" />
+          <span className="sm:hidden">Tap to zoom</span>
+          <span className="hidden sm:inline">Hover to magnify · click to enlarge</span>
+        </span>
+      </button>
 
       {images.length > 1 && (
         <ul className="mt-3 flex gap-3" aria-label="Product photos">
@@ -43,6 +60,8 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
           ))}
         </ul>
       )}
+
+      <Lightbox images={images} index={viewer} onClose={() => setViewer(null)} onIndexChange={setViewer} />
     </div>
   );
 }
