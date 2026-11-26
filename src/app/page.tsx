@@ -1,3 +1,4 @@
+import { BestSellers } from "@/components/sections/home/BestSellers";
 import { CategoryGrid } from "@/components/sections/home/CategoryGrid";
 import { FinalCTA } from "@/components/sections/home/FinalCTA";
 import { Hero } from "@/components/sections/home/Hero";
@@ -20,7 +21,6 @@ export const metadata = pageMetadata({
 
 // Home page: composed of one section per file from src/components/sections/home/.
 // OfferBanner and Testimonials render nothing in production until real content is added.
-// TODO (after Step 4): add a Best Sellers section once products exist.
 export default function HomePage() {
   return (
     <main>
@@ -28,6 +28,7 @@ export default function HomePage() {
       <TrustBar />
       <CategoryGrid />
       <OfferBanner />
+      <BestSellers />
       <ShopByRoom />
       <HowItWorks />
       <ProjectGallery />

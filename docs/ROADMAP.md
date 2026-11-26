@@ -21,7 +21,7 @@ Tick the box when a step is committed.
 - [x] Trust bar
 - [x] Shop by category (8 provisional categories, real install photos)
 - [x] Shop by room (mobile swipe row, links to /collections?room=)
-- [ ] Best sellers (needs products, do after Step 4 sample data)
+- [x] Best sellers (featured products)
 - [x] How it works
 - [x] Our Work gallery (mosaic + CTA tile; before/after needs photo pairs)
 - [x] Testimonials (dummy reviews dev-only, auto-hidden in production)
