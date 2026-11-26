@@ -149,3 +149,13 @@ export function StoreIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function CurtainIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M3 4h18" />
+      <path d="M5 4c0 6 1 11 4 16H5V4Z" />
+      <path d="M19 4c0 6-1 11-4 16h4V4Z" />
+    </svg>
+  );
+}

@@ -1,10 +1,11 @@
 import { CategoryGrid } from "@/components/sections/home/CategoryGrid";
 import { Hero } from "@/components/sections/home/Hero";
+import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { ShopByRoom } from "@/components/sections/home/ShopByRoom";
 import { TrustBar } from "@/components/sections/home/TrustBar";
 
 // Home page: composed of one section per file from src/components/sections/home/.
-// Next sections (Best sellers, How it works, ...) get added here one step at a time.
+// Next sections (Before/After + gallery, Reels, Testimonials, ...) get added here one step at a time.
 export default function HomePage() {
   return (
     <main>
@@ -12,6 +13,7 @@ export default function HomePage() {
       <TrustBar />
       <CategoryGrid />
       <ShopByRoom />
+      <HowItWorks />
     </main>
   );
 }
