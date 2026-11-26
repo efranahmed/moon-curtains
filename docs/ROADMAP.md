@@ -46,4 +46,5 @@ Tick the box when a step is committed.
 - [ ] Lighthouse ≥ 90 on mobile, privacy policy
 
 ## Step 8: Launch
+- [ ] Go through `docs/PENDING-INFO.md` with the owner, one item at a time
 - [ ] Deploy to Vercel, connect domain, final security check

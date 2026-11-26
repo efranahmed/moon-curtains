@@ -1,0 +1,28 @@
+# Pending info from the owner (remind before launch)
+
+Everything below is currently **dummy or provisional** on the site.
+Before launch, go through this list with the owner one item at a time, update the code, and tick it off.
+Search the code for `TODO` to find each place.
+
+## Must have before launch
+- [ ] **Domain**: owner will buy `.ae` (recommended; may need a trade-license copy). Optionally also buy `.com` and redirect it. Update `url` in `src/config/site.ts` (and `NEXT_PUBLIC_SITE_URL` on Vercel).
+- [ ] **Opening hours**: currently dummy "Sat–Thu 10:00–22:00". Update `hours` + `openingHours` in `src/config/site.ts` (also used by Google structured data).
+- [ ] **Products**: at least 5–10 real products (name, code, fabric, colors, starting price AED/m, photos). Needed for the catalog (Step 4).
+- [ ] **Category names**: 8 provisional names in `src/data/categories.ts` (Wave, Sheer, Blackout & Sheer, Classic & Royal, Swag & Valance, Majlis, Pinch Pleat, Vertical Blinds). Confirm, remove any not sold, and add missing ones (Roller/Roman blinds, motorized, rods/tracks?).
+- [ ] **Trust promises**: confirm free measurement (all of Dubai?), installation included, delivery time ("3–7 days" in How It Works), and reply speed. Files: `TrustBar.tsx`, `HowItWorks.tsx`, `announcement` in `site.ts`.
+- [ ] **Phone for calls**: assumed the same as WhatsApp (+971 50 402 6448). Confirm.
+
+## Nice to have (can be added after launch)
+- [ ] **Real customer reviews**: the 4 dummy reviews are dev-only (auto-hidden in production). Add real ones in `src/data/testimonials.ts`.
+- [ ] **Google reviews link**: `googleReviewsUrl` in `src/config/site.ts` shows the "Read our Google reviews" button.
+- [ ] **Social links**: TikTok, Instagram, Facebook URLs in `siteConfig.socials` (icons already shown, not clickable yet).
+- [ ] **Hero offer text**: any current offer/discount for the hero and ads.
+- [ ] **Gallery captions**: Dubai area for each project photo (`src/data/gallery.ts`).
+- [ ] **Bedroom photo**: the Shop by Room bedroom card uses a stand-in (`src/data/rooms.ts`).
+- [ ] **Before/After photo pairs**: for a before/after slider.
+- [ ] **Reels**: TikTok/Instagram video links for a Reels section.
+- [ ] **Photos 3 & 4**: left out because they look like stock or 3D renders. Add them only if they are the owner's own products.
+
+## Already decided
+- No email on the site (WhatsApp only).
+- English only. Pricing shown as "From AED XX / m".
