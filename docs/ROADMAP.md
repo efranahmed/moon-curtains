@@ -24,7 +24,8 @@ Tick the box when a step is committed.
 - [ ] Best sellers (needs products, do after Step 4 sample data)
 - [x] How it works
 - [x] Our Work gallery (mosaic + CTA tile; before/after needs photo pairs)
-- [ ] Reels → Testimonials
+- [x] Testimonials (dummy reviews dev-only, auto-hidden in production)
+- [ ] Reels (needs TikTok/Instagram video links)
 - [ ] Offer banner → Showroom visit (map) → Final CTA
 
 ## Step 4: Catalog

@@ -9,6 +9,18 @@ export interface RoomInfo {
   image: string;
 }
 
+export interface Testimonial {
+  name: string;
+  /** Area in Dubai, e.g. "Dubai Hills". */
+  area: string;
+  /** What they bought, e.g. "Wave curtains". */
+  product: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  text: string;
+  /** Dummy review: shown in development only, never on the live site. */
+  placeholder?: boolean;
+}
+
 export interface GalleryItem {
   src: string;
   alt: string;

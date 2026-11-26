@@ -35,6 +35,8 @@ export const siteConfig = {
       closes: "22:00",
     },
   },
+  // Google Maps reviews page; the "Read our Google reviews" button stays hidden while empty.
+  googleReviewsUrl: "", // TODO
   socials: {
     tiktok: "", // TODO
     instagram: "", // TODO
