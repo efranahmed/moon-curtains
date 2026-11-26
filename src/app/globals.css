@@ -30,6 +30,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchored headings visible below the sticky header */
+  scroll-padding-top: 7rem;
   -webkit-tap-highlight-color: transparent;
 }
 

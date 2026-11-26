@@ -26,7 +26,8 @@ Tick the box when a step is committed.
 - [x] Our Work gallery (mosaic + CTA tile; before/after needs photo pairs)
 - [x] Testimonials (dummy reviews dev-only, auto-hidden in production)
 - [ ] Reels (needs TikTok/Instagram video links)
-- [ ] Offer banner → Showroom visit (map) → Final CTA
+- [x] Showroom visit (Google Map embed, lazy-loaded)
+- [ ] Offer banner → Final CTA
 
 ## Step 4: Catalog
 - [ ] Sample data in `src/data/`
@@ -43,7 +44,7 @@ Tick the box when a step is committed.
 - [x] Metadata, OpenGraph, canonical, sitemap, robots, manifest, LocalBusiness schema (done early)
 - [ ] Product/FAQ/Breadcrumb schema (with Step 4/5 pages)
 - [ ] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks
-- [ ] Lighthouse ≥ 90 on mobile, privacy policy
+- [ ] Lighthouse ≥ 90 on mobile, privacy policy (must mention WhatsApp contact, Google Maps embed cookies, ad pixels)
 
 ## Step 8: Launch
 - [ ] Go through `docs/PENDING-INFO.md` with the owner, one item at a time

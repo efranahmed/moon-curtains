@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/home/Hero";
 import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { ProjectGallery } from "@/components/sections/home/ProjectGallery";
 import { ShopByRoom } from "@/components/sections/home/ShopByRoom";
+import { Showroom } from "@/components/sections/home/Showroom";
 import { Testimonials } from "@/components/sections/home/Testimonials";
 import { TrustBar } from "@/components/sections/home/TrustBar";
 import { siteConfig } from "@/config/site";
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({
 });
 
 // Home page: composed of one section per file from src/components/sections/home/.
-// Next sections (Offer, Showroom, Final CTA, ...) get added here one step at a time.
+// Next sections (Offer banner, Final CTA, ...) get added here one step at a time.
 export default function HomePage() {
   return (
     <main>
@@ -27,6 +28,7 @@ export default function HomePage() {
       <HowItWorks />
       <ProjectGallery />
       <Testimonials />
+      <Showroom />
     </main>
   );
 }
