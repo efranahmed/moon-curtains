@@ -1,3 +1,4 @@
+import { showPlaceholders } from "@/lib/env";
 import type { Offer } from "@/types";
 
 // Current promotion shown on the home page (and later on ad landing pages).
@@ -16,6 +17,6 @@ export const currentOffer: Offer | null = {
 /** The offer to display in the current environment, or null. */
 export function visibleOffer(): Offer | null {
   if (!currentOffer) return null;
-  if (currentOffer.placeholder && process.env.NODE_ENV === "production") return null;
+  if (currentOffer.placeholder && !showPlaceholders) return null;
   return currentOffer;
 }

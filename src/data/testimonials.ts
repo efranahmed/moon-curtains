@@ -1,8 +1,9 @@
+import { showPlaceholders } from "@/lib/env";
 import type { Testimonial } from "@/types";
 
 // TODO: replace with REAL customer reviews (e.g. copied from Google Maps with permission).
 // Every entry marked `placeholder: true` is dummy text. It shows in `npm run dev` only
-// and is automatically hidden in production builds, so fake reviews can never go live.
+// (and in demo mode) and is automatically hidden in production builds, so fake reviews can never go live.
 // When adding a real review, leave out `placeholder`.
 export const testimonials: Testimonial[] = [
   {
@@ -41,6 +42,5 @@ export const testimonials: Testimonial[] = [
 
 /** Reviews that may be displayed in the current environment. */
 export function visibleTestimonials(): Testimonial[] {
-  const isProduction = process.env.NODE_ENV === "production";
-  return testimonials.filter((t) => !t.placeholder || !isProduction);
+  return testimonials.filter((t) => !t.placeholder || showPlaceholders);
 }

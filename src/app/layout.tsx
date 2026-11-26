@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Inter, Playfair_Display } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { isDemoMode } from "@/lib/env";
 import { defaultOgImage, siteUrl } from "@/lib/seo";
+import { DemoBanner } from "@/components/layout/DemoBanner";
 import { Header } from "@/components/layout/Header";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -31,11 +33,14 @@ export const metadata: Metadata = {
     images: [defaultOgImage],
   },
   twitter: { card: "summary_large_image", images: [defaultOgImage.url] },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  },
+  // Demo/preview deployment: keep the whole site out of Google (see src/lib/env.ts).
+  robots: isDemoMode
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      },
 };
 
 export const viewport: Viewport = {
@@ -50,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${playfair.variable} ${cinzel.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         <LocalBusinessJsonLd />
+        <DemoBanner />
         <Header />
         {children}
         <Footer />

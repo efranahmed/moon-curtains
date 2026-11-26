@@ -35,3 +35,12 @@ Without an ID that tool simply doesn't load. Events are sent automatically:
 - page views, including client-side navigation
 
 Use the `Lead` event to optimise Meta/TikTok ad campaigns.
+
+## Deploying (Vercel)
+1. Push this repo to GitHub (private).
+2. On vercel.com → **Add New → Project** → import the repo (framework: Next.js, defaults are fine).
+3. **Environment Variables**:
+   - Client preview / demo: `NEXT_PUBLIC_DEMO_MODE` = `true` (hidden from Google, sample content + "Preview version" bar).
+   - Real launch: remove it (or set `false`), and set `NEXT_PUBLIC_SITE_URL` = `https://<your-domain>`.
+   - Tracking IDs (optional): see "Tracking" above.
+4. Deploy. Every `git push` to `main` redeploys automatically.

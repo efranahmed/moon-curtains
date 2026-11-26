@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { isDemoMode } from "@/lib/env";
 
 /** Absolute site URL without trailing slash. Set NEXT_PUBLIC_SITE_URL in production. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url).replace(/\/$/, "");
@@ -50,6 +51,6 @@ export function pageMetadata({ title, description, path, absolute, noIndex, imag
       description,
       images: [ogImage.url],
     },
-    ...(noIndex ? { robots: { index: false, follow: true } } : {}),
+    ...(isDemoMode ? { robots: { index: false, follow: false } } : noIndex ? { robots: { index: false, follow: true } } : {}),
   };
 }
