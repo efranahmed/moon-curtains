@@ -27,7 +27,7 @@ Tick the box when a step is committed.
 - [x] Testimonials (dummy reviews dev-only, auto-hidden in production)
 - [ ] Reels (needs TikTok/Instagram video links)
 - [x] Showroom visit (Google Map embed, lazy-loaded)
-- [ ] Offer banner → Final CTA
+- [x] Offer banner (dummy offer dev-only) + Final CTA
 
 ## Step 4: Catalog
 - [ ] Sample data in `src/data/`

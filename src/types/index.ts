@@ -9,6 +9,19 @@ export interface RoomInfo {
   image: string;
 }
 
+export interface Offer {
+  /** Small label, e.g. "Limited time". */
+  badge: string;
+  title: string;
+  text: string;
+  /** Pre-filled WhatsApp message when the customer taps the offer. */
+  whatsappMessage: string;
+  /** Optional end date shown to the customer, e.g. "Valid until 31 December". */
+  validUntil?: string;
+  /** Dummy offer: shown in development only, never on the live site. */
+  placeholder?: boolean;
+}
+
 export interface Testimonial {
   name: string;
   /** Area in Dubai, e.g. "Dubai Hills". */

@@ -16,7 +16,7 @@ Search the code for `TODO` to find each place.
 - [ ] **Real customer reviews**: the 4 dummy reviews are dev-only (auto-hidden in production). Add real ones in `src/data/testimonials.ts`.
 - [ ] **Google reviews link**: `googleReviewsUrl` in `src/config/site.ts` shows the "Read our Google reviews" button.
 - [ ] **Social links**: TikTok, Instagram, Facebook URLs in `siteConfig.socials` (icons already shown, not clickable yet).
-- [ ] **Hero offer text**: any current offer/discount for the hero and ads.
+- [ ] **Current offer**: the dummy "Free Measurement + Free Installation" offer in `src/data/offer.ts` is dev-only (hidden in production). Add the real offer and remove `placeholder`, or set `currentOffer = null`.
 - [ ] **Gallery captions**: Dubai area for each project photo (`src/data/gallery.ts`).
 - [ ] **Bedroom photo**: the Shop by Room bedroom card uses a stand-in (`src/data/rooms.ts`).
 - [ ] **Before/After photo pairs**: for a before/after slider.
