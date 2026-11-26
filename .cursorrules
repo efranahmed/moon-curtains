@@ -100,11 +100,8 @@ Target searches: "curtains Dubai", "blackout curtains Dubai", "majlis curtains",
 ## 6. Security rules
 - **No passwords, payments or card data, ever.** The site has no login, cart or checkout. Do not add them.
 - **Secrets:** only in `.env.local` (git-ignored). Never commit `.env*` files except `.env.example`. Never put secrets in `NEXT_PUBLIC_*` variables. `SANITY_API_TOKEN` is server-only.
-- **User data (enquiry form: name, phone, area, message):**
-  - Validate and sanitize on the **server** (API route), with length limits, never trusting the client.
-  - Spam protection: honeypot field + basic rate limiting.
-  - Collect only what is needed. Never log full personal data. Never expose it in URLs or query strings.
-  - Mention the data use in `/privacy`.
+- **User data (enquiry form):** the Contact form currently hands off to WhatsApp (`src/components/contact/EnquiryForm.tsx`). Answers become a pre-filled WhatsApp message and **nothing is sent to or stored on our server**. Keep client-side length limits and required-field checks.
+  - If a server-side enquiry API is ever added (`src/app/api/enquiry`): validate and sanitize on the **server**, with length limits, never trusting the client. Add a honeypot field and basic rate limiting. Collect only what is needed, never log full personal data, never put it in URLs, and describe the data use in `/privacy`.
 - Don't use `dangerouslySetInnerHTML` (exception: JSON-LD schema built from our own data).
 - External links use `rel="noopener noreferrer"`.
 - Security headers live in `next.config.ts`. Don't remove them.

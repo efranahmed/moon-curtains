@@ -35,7 +35,8 @@ Tick the box when a step is committed.
 - [x] Product detail page + "Order on WhatsApp" + Product/Breadcrumb JSON-LD
 
 ## Step 5: Other pages
-- [ ] Custom, Gallery, About, Contact (+ enquiry API), FAQ, Ad landing page template
+- [x] Contact (contact cards, WhatsApp enquiry form, showroom map)
+- [ ] Custom, Gallery, About, FAQ, Ad landing page template
 
 ## Step 6: Sanity CMS
 - [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook
