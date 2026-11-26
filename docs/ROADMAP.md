@@ -39,7 +39,8 @@ Tick the box when a step is committed.
 - [x] FAQ (14 Q&As, accordion, FAQPage schema)
 - [x] About (story, values, process, showroom, CTA)
 - [x] Gallery (17 real install photos, masonry + zoom)
-- [ ] Custom, Ad landing page template
+- [x] Custom Curtains (styles, fabrics, extras, process, FAQ)
+- [ ] Ad landing page template
 
 ## Step 6: Sanity CMS
 - [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook

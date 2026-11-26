@@ -11,6 +11,7 @@ Search the code for `TODO` to find each place.
 - [ ] **Category names**: 8 provisional names in `src/data/categories.ts` (Wave, Sheer, Blackout & Sheer, Classic & Royal, Swag & Valance, Majlis, Pinch Pleat, Vertical Blinds). Confirm, remove any not sold, and add missing ones (Roller/Roman blinds, motorized, rods/tracks?).
 - [ ] **Trust promises**: confirm free measurement (all of Dubai?), installation included, delivery time ("3–7 days" in How It Works), and reply speed. Files: `TrustBar.tsx`, `HowItWorks.tsx`, `announcement` in `site.ts`.
 - [ ] **FAQ answers**: confirm facts marked `[confirm]` in `src/data/faq.ts`: price ranges, installation included?, motorised option, 3–7 day timing, areas covered, visit length, warranty length.
+- [ ] **Extras offered**: confirm the list on `/custom` (motorised tracks, bent tracks, linings, embroidery).
 - [ ] **Phone for calls**: assumed the same as WhatsApp (+971 50 402 6448). Confirm.
 
 ## Nice to have (can be added after launch)
