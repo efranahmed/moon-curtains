@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { categories } from "@/data/categories";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
 import {
@@ -14,13 +15,11 @@ import {
 } from "@/components/ui/Icons";
 import { Logo } from "./Logo";
 
-// TODO: replace with real categories from the CMS in Step 4/6.
-const footerCategories = [
-  { label: "Blackout Curtains", href: "/collections/blackout" },
-  { label: "Sheer Curtains", href: "/collections/sheer" },
-  { label: "Motorized Curtains", href: "/collections/motorized" },
-  { label: "Blinds", href: "/collections/blinds" },
-];
+// First 5 categories, from the same data as the home page grid.
+const footerCategories = categories.slice(0, 5).map((c) => ({
+  label: c.name,
+  href: `/collections/${c.slug}`,
+}));
 
 const socialLinks = [
   { label: "Instagram", href: siteConfig.socials.instagram, Icon: InstagramIcon },

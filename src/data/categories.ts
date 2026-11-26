@@ -1,0 +1,59 @@
+import type { Category } from "@/types";
+
+// Temporary category data (moves to Sanity in Step 6).
+// TODO: names and descriptions are provisional; the owner will rename them later.
+// Order = display order on the home page and collections page.
+export const categories: Category[] = [
+  {
+    slug: "wave-curtains",
+    name: "Wave Curtains",
+    description: "Soft, even ripple folds on a hidden ceiling track. Clean and modern.",
+    image: "/images/categories/wave-curtains.webp",
+  },
+  {
+    slug: "sheer-curtains",
+    name: "Sheer Curtains",
+    description: "Light, airy fabrics that soften the sun and keep your privacy.",
+    image: "/images/categories/sheer-curtains.webp",
+  },
+  {
+    slug: "blackout-sheer-curtains",
+    name: "Blackout & Sheer",
+    description: "Double layer: sheer for the day, blackout for deep sleep.",
+    image: "/images/categories/blackout-sheer-curtains.webp",
+  },
+  {
+    slug: "classic-royal-curtains",
+    name: "Classic & Royal",
+    description: "Rich fabrics, tassel trims and tiebacks for elegant villas.",
+    image: "/images/categories/classic-royal-curtains.webp",
+  },
+  {
+    slug: "swag-valance-curtains",
+    name: "Swag & Valance",
+    description: "Traditional draped valances with fringe and tassel details.",
+    image: "/images/categories/swag-valance-curtains.webp",
+  },
+  {
+    slug: "majlis-curtains",
+    name: "Majlis Curtains",
+    description: "Tailored for large, curved and bay windows in your majlis.",
+    image: "/images/categories/majlis-curtains.webp",
+  },
+  {
+    slug: "pinch-pleat-curtains",
+    name: "Pinch Pleat",
+    description: "Timeless tailored pleats with a full, structured drape.",
+    image: "/images/categories/pinch-pleat-curtains.webp",
+  },
+  {
+    slug: "vertical-blinds",
+    name: "Vertical Blinds",
+    description: "Practical light control for offices and wide windows.",
+    image: "/images/categories/vertical-blinds.webp",
+  },
+];
+
+export function getCategory(slug: string): Category | undefined {
+  return categories.find((c) => c.slug === slug);
+}

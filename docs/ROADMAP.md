@@ -19,7 +19,8 @@ Tick the box when a step is committed.
 ## Step 3: Home page (one section per sub-step)
 - [x] Hero (brand banner + overlapping CTA card, ButtonLink primitive)
 - [x] Trust bar
-- [ ] Shop by category → Shop by room → Best sellers
+- [x] Shop by category (8 provisional categories, real install photos)
+- [ ] Shop by room → Best sellers
 - [ ] How it works → Before/After + gallery → Reels → Testimonials
 - [ ] Offer banner → Showroom visit (map) → Final CTA
 
