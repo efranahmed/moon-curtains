@@ -17,7 +17,8 @@ Tick the box when a step is committed.
 - [x] Floating WhatsApp button (desktop) + mobile bottom CTA bar
 
 ## Step 3: Home page (one section per sub-step)
-- [ ] Hero → Trust bar → Shop by category → Shop by room → Best sellers
+- [x] Hero (brand banner + overlapping CTA card, ButtonLink primitive)
+- [ ] Trust bar → Shop by category → Shop by room → Best sellers
 - [ ] How it works → Before/After + gallery → Reels → Testimonials
 - [ ] Offer banner → Showroom visit (map) → Final CTA
 
