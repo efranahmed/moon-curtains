@@ -28,7 +28,7 @@ export function CategoryGrid() {
               >
                 <Image
                   src={category.image}
-                  alt={`${category.name} installed by Moon Curtains`}
+                  alt={`${category.name} installed in a Dubai home by Moon Curtains`}
                   fill
                   sizes="(min-width: 1024px) 25vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"

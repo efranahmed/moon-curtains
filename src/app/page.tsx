@@ -4,6 +4,15 @@ import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { ProjectGallery } from "@/components/sections/home/ProjectGallery";
 import { ShopByRoom } from "@/components/sections/home/ShopByRoom";
 import { TrustBar } from "@/components/sections/home/TrustBar";
+import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Curtains & Blinds in Dubai | Made to Measure | Moon Curtains",
+  description: siteConfig.description,
+  path: "/",
+  absolute: true,
+});
 
 // Home page: composed of one section per file from src/components/sections/home/.
 // Next sections (Reels, Testimonials, Offer, Showroom, ...) get added here one step at a time.

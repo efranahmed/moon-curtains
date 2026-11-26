@@ -39,7 +39,8 @@ Tick the box when a step is committed.
 - [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook
 
 ## Step 7: SEO + tracking + performance
-- [ ] Metadata, OpenGraph, sitemap, robots, LocalBusiness schema
+- [x] Metadata, OpenGraph, canonical, sitemap, robots, manifest, LocalBusiness schema (done early)
+- [ ] Product/FAQ/Breadcrumb schema (with Step 4/5 pages)
 - [ ] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks
 - [ ] Lighthouse ≥ 90 on mobile, privacy policy
 

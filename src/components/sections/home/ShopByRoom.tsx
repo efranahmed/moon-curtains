@@ -31,7 +31,7 @@ export function ShopByRoom() {
                 <span className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-line">
                   <Image
                     src={room.image}
-                    alt={`Curtains for the ${room.name.toLowerCase()} by Moon Curtains`}
+                    alt={`Curtains for a ${room.name.toLowerCase()} in Dubai by Moon Curtains`}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 72vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
