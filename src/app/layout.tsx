@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { defaultOgImage, siteUrl } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
+import { Analytics } from "@/components/analytics/Analytics";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCTABar } from "@/components/layout/MobileCTABar";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFloat />
         <MobileCTABar />
+        <Analytics />
       </body>
     </html>
   );

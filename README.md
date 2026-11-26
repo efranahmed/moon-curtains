@@ -21,3 +21,17 @@ npm run dev                  # http://localhost:3000
 ## Docs
 - Project rules for AI assistants and developers: [CLAUDE.md](CLAUDE.md)
 - Step-by-step plan: [docs/ROADMAP.md](docs/ROADMAP.md)
+
+## Tracking (Meta Pixel, TikTok Pixel, Google Analytics 4)
+Add the IDs to `.env.local` (locally) and to the Vercel project's Environment Variables (live site):
+```
+NEXT_PUBLIC_META_PIXEL_ID=...      # Meta Events Manager → Data sources → Pixel ID
+NEXT_PUBLIC_TIKTOK_PIXEL_ID=...    # TikTok Ads Manager → Assets → Events → Web Events
+NEXT_PUBLIC_GA_ID=G-...            # Google Analytics → Admin → Data streams → Measurement ID
+```
+Without an ID that tool simply doesn't load. Events are sent automatically:
+- any WhatsApp link click → `Lead` (Meta), `Contact` (TikTok), `generate_lead` (GA4)
+- any phone link click → `Contact` / `contact`
+- page views, including client-side navigation
+
+Use the `Lead` event to optimise Meta/TikTok ad campaigns.

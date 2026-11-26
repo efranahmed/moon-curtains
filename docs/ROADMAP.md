@@ -49,7 +49,7 @@ Tick the box when a step is committed.
 - [x] Metadata, OpenGraph, canonical, sitemap, robots, manifest, LocalBusiness schema (done early)
 - [x] Product + Breadcrumb schema
 - [x] FAQ schema
-- [ ] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks
+- [x] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks (needs IDs)
 - [ ] Lighthouse ≥ 90 on mobile, privacy policy (must mention WhatsApp contact, Google Maps embed cookies, ad pixels)
 
 ## Step 8: Launch
