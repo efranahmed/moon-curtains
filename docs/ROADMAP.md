@@ -20,7 +20,8 @@ Tick the box when a step is committed.
 - [x] Hero (brand banner + overlapping CTA card, ButtonLink primitive)
 - [x] Trust bar
 - [x] Shop by category (8 provisional categories, real install photos)
-- [ ] Shop by room → Best sellers
+- [x] Shop by room (mobile swipe row, links to /collections?room=)
+- [ ] Best sellers (needs products, do after Step 4 sample data)
 - [ ] How it works → Before/After + gallery → Reels → Testimonials
 - [ ] Offer banner → Showroom visit (map) → Final CTA
 

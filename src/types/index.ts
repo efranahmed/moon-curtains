@@ -2,6 +2,13 @@
 
 export type Room = "living" | "bedroom" | "majlis" | "office" | "kids" | "dining";
 
+export interface RoomInfo {
+  slug: Room;
+  name: string;
+  text: string;
+  image: string;
+}
+
 export interface Category {
   slug: string;
   name: string;
