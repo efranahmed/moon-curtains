@@ -28,7 +28,7 @@ export function MobileCTABar() {
           WhatsApp Us
         </a>
         <a
-          href={siteConfig.contact.mapsUrl}
+          href={siteConfig.contact.directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium text-brand"
