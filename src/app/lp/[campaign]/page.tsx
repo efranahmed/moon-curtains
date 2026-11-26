@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const campaign = getCampaign(slug);
   if (!campaign) return {};
   return pageMetadata({
-    title: campaign.headline,
+    // Keep titles short: long ad headlines fall back to the eyebrow.
+    title: campaign.headline.length <= 55 ? campaign.headline : `${campaign.eyebrow}: Curtains in Dubai`,
     description: campaign.subheadline,
     path: `/lp/${campaign.slug}`,
     noIndex: true,

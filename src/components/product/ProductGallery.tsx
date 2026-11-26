@@ -20,7 +20,6 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
       <button
         type="button"
         onClick={() => setViewer(active)}
-        aria-label={`Open photo full screen: ${current.alt}`}
         className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
       >
         <HoverZoom src={current.src} className="aspect-[4/3] sm:aspect-[4/5]">
@@ -34,6 +33,8 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
             className="object-cover"
           />
         </HoverZoom>
+        {/* Accessible name = this + image alt + visible hint (no aria-label, so they always match) */}
+        <span className="sr-only">Open photo full screen: </span>
         <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-brand shadow">
           <ZoomInIcon className="h-4 w-4" />
           <span className="sm:hidden">Tap to zoom</span>

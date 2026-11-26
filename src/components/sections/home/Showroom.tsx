@@ -30,24 +30,28 @@ export function Showroom() {
             text="Colours and textures look different in real life. Visit us to compare fabrics, get expert advice and book your free measurement on the spot."
           />
 
+          {/* Valid <dl>: each <div> holds only a <dt> + <dd>; the icon sits inside the <dt>. */}
           <dl className="mt-6 space-y-4">
             {details.map(({ Icon, label, value, href }) => (
-              <div key={label} className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand/5 text-brand-accent-dark">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</dt>
-                  <dd className="mt-0.5 font-medium text-brand">
-                    {href ? (
-                      <a href={href} className="hover:text-brand-accent-dark">
-                        {value}
-                      </a>
-                    ) : (
-                      value
-                    )}
-                  </dd>
-                </div>
+              <div key={label} className="relative min-h-11 pl-15">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-brand/5 text-brand-accent-dark"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  {label}
+                </dt>
+                <dd className="mt-0.5 font-medium text-brand">
+                  {href ? (
+                    <a href={href} className="hover:text-brand-accent-dark">
+                      {value}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

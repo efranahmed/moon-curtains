@@ -12,13 +12,13 @@
   --color-brand-dark: #041729;
   --color-brand-accent: #d1a037;
   --color-brand-accent-light: #e8c36a;
-  --color-brand-accent-dark: #9a7320;
+  --color-brand-accent-dark: #86651b; /* 5.1:1 on surface (WCAG AA for small text) */
   --color-surface: #fbf9f5;
   --color-ink: #14202e;
   --color-muted: #5f6b78;
   --color-line: #e6e0d4;
-  --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #1da851;
+  --color-whatsapp: #15803d; /* darker WhatsApp green: white text 5:1 (WCAG AA). Brand #25d366 is only 2:1 */
+  --color-whatsapp-dark: #116632;
 }
 
 /* Fonts come from next/font (see src/app/layout.tsx) as CSS variables. */

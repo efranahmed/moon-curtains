@@ -50,7 +50,9 @@ Tick the box when a step is committed.
 - [x] Product + Breadcrumb schema
 - [x] FAQ schema
 - [x] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks (needs IDs)
-- [ ] Lighthouse ≥ 90 on mobile, privacy policy (must mention WhatsApp contact, Google Maps embed cookies, ad pixels)
+- [x] Privacy policy page (legal review pending)
+- [x] Local audit: Accessibility 100, Best Practices 100, SEO 100, CLS 0, 0 npm vulnerabilities, 0 broken links
+- [ ] Re-test Performance with PageSpeed Insights on the live URL (local CPU too unstable to measure)
 
 ## Step 8: Launch
 - [ ] Go through `docs/PENDING-INFO.md` with the owner, one item at a time
