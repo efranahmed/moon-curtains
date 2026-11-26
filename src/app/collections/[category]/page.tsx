@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PagePlaceholder } from "@/components/common/PagePlaceholder";
+import { Suspense } from "react";
+import { siteConfig } from "@/config/site";
 import { categories, getCategory } from "@/data/categories";
+import { productsInCategory } from "@/data/products";
 import { pageMetadata } from "@/lib/seo";
+import { whatsappLink } from "@/lib/whatsapp";
+import { FilterableProducts } from "@/components/product/FilterableProducts";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Container } from "@/components/ui/Container";
+import { WhatsAppIcon } from "@/components/ui/Icons";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -30,5 +40,65 @@ export default async function CategoryPage({ params }: Props) {
   const { category: slug } = await params;
   const category = getCategory(slug);
   if (!category) notFound();
-  return <PagePlaceholder title={`${category.name} in Dubai`} step="Step 4" />;
+
+  const items = productsInCategory(category.slug);
+  const otherCategories = categories.filter((c) => c.slug !== category.slug);
+  const enquiry = whatsappLink(
+    `Hi ${siteConfig.name}, I'm interested in ${category.name}. Can you share fabrics and prices?`,
+  );
+
+  return (
+    <main>
+      <PageHeader
+        breadcrumbs={[
+          { name: "Collections", path: "/collections" },
+          { name: category.name, path: `/collections/${category.slug}` },
+        ]}
+        eyebrow="Made to Measure in Dubai"
+        title={`${category.name} in Dubai`}
+        text={`${category.description} Free home measurement and professional installation included.`}
+      />
+
+      <section aria-label={`${category.name} designs`} className="py-8 sm:py-12">
+        <Container>
+          {/* Fallback = full category grid rendered on the server (crawlable by Google) */}
+          <Suspense fallback={<ProductGrid products={items} />}>
+            <FilterableProducts products={items} />
+          </Suspense>
+
+          <div className="mt-10 rounded-2xl bg-brand p-6 text-center text-white sm:p-8">
+            <h2 className="font-serif text-2xl">Can&apos;t find your perfect {category.name.toLowerCase()}?</h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-white/75">
+              Our showroom has many more fabrics and colours. Send us a photo of your window and we&apos;ll suggest
+              the best options.
+            </p>
+            <ButtonLink href={enquiry} variant="whatsapp" external className="mt-5">
+              <WhatsAppIcon className="h-5 w-5" />
+              Ask About {category.name}
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="other-styles-heading" className="border-t border-line bg-white py-10">
+        <Container>
+          <h2 id="other-styles-heading" className="font-serif text-2xl text-brand">
+            Explore Other Styles
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {otherCategories.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/collections/${c.slug}`}
+                  className="inline-block rounded-full border border-line px-4 py-2 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+    </main>
+  );
 }
