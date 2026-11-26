@@ -40,7 +40,7 @@ Tick the box when a step is committed.
 - [x] About (story, values, process, showroom, CTA)
 - [x] Gallery (17 real install photos, masonry + zoom)
 - [x] Custom Curtains (styles, fabrics, extras, process, FAQ)
-- [ ] Ad landing page template
+- [x] Ad landing pages /lp/[campaign] (3 example campaigns, Ref code in WhatsApp, noindex)
 
 ## Step 6: Sanity CMS
 - [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook

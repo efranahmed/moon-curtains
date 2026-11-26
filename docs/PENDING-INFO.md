@@ -13,6 +13,7 @@ Search the code for `TODO` to find each place.
 - [ ] **FAQ answers**: confirm facts marked `[confirm]` in `src/data/faq.ts`: price ranges, installation included?, motorised option, 3–7 day timing, areas covered, visit length, warranty length.
 - [ ] **Extras offered**: confirm the list on `/custom` (motorised tracks, bent tracks, linings, embroidery).
 - [ ] **Privacy policy review**: `/privacy` is a good-faith template mentioning UAE data protection law. Have a UAE legal advisor review it before launch.
+- [ ] **Ad campaigns**: 3 example landing pages in `src/data/campaigns.ts` (/lp/blackout-curtains, /lp/majlis-curtains, /lp/free-measurement). Replace with the real campaigns and use these URLs in the TikTok/Instagram/Facebook ads.
 - [ ] **Phone for calls**: assumed the same as WhatsApp (+971 50 402 6448). Confirm.
 
 ## Nice to have (can be added after launch)
