@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/*
+ * Brand design tokens.
+ * Colors are placeholders until we pick them from the Moon Curtains logo.
+ * Use them in Tailwind as: bg-brand, text-brand-accent, bg-surface, etc.
+ */
+@theme {
+  --color-brand: #1f3b34;
+  --color-brand-light: #2e5a4f;
+  --color-brand-accent: #c9a27e;
+  --color-surface: #faf7f2;
+  --color-ink: #1c1c1c;
+  --color-muted: #6b6b6b;
+  --color-whatsapp: #25d366;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}

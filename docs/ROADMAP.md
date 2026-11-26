@@ -1,0 +1,40 @@
+# Moon Curtains: Roadmap
+
+We build in small steps. After **every** step: run the checks → test in the browser → `git commit`.
+Tick the box when a step is committed.
+
+## Step 1: Project setup
+- [x] Folder structure, Next.js + TypeScript + Tailwind config
+- [x] Placeholder pages for every route
+- [x] `CLAUDE.md`, `.cursorrules`, `.gitignore`, `.env.example`
+- [x] Install Node.js + Git, `npm install`, `npm run dev` works, first commit
+
+## Step 2: Layout shell
+- [ ] Brand colors + fonts from the logo
+- [ ] Header (logo, nav, WhatsApp button, call icon, mobile menu)
+- [ ] Footer
+- [ ] Floating WhatsApp button + mobile bottom CTA bar
+
+## Step 3: Home page (one section per sub-step)
+- [ ] Hero → Trust bar → Shop by category → Shop by room → Best sellers
+- [ ] How it works → Before/After + gallery → Reels → Testimonials
+- [ ] Offer banner → Showroom visit (map) → Final CTA
+
+## Step 4: Catalog
+- [ ] Sample data in `src/data/`
+- [ ] ProductCard, Collections page, Category page + filters
+- [ ] Product detail page + "Order on WhatsApp"
+
+## Step 5: Other pages
+- [ ] Custom, Gallery, About, Contact (+ enquiry API), FAQ, Ad landing page template
+
+## Step 6: Sanity CMS
+- [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook
+
+## Step 7: SEO + tracking + performance
+- [ ] Metadata, OpenGraph, sitemap, robots, LocalBusiness schema
+- [ ] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks
+- [ ] Lighthouse ≥ 90 on mobile, privacy policy
+
+## Step 8: Launch
+- [ ] Deploy to Vercel, connect domain, final security check

@@ -1,0 +1,29 @@
+// Shared types. These mirror the Sanity schemas that get added in the CMS step.
+
+export type Room = "living" | "bedroom" | "majlis" | "office" | "kids" | "dining";
+
+export interface Category {
+  slug: string;
+  name: string;
+  description?: string;
+  image: string;
+}
+
+export interface Product {
+  slug: string;
+  code: string;
+  name: string;
+  categorySlug: string;
+  fabric: string;
+  colors: string[];
+  rooms: Room[];
+  blackoutPercent?: number;
+  images: string[];
+  /** Starting price in AED per meter. */
+  startingPrice?: number;
+  /** false = show "Ask for price" instead of the number. */
+  showPrice: boolean;
+  featured?: boolean;
+  isNew?: boolean;
+  description?: string;
+}
