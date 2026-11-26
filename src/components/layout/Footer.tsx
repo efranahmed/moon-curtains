@@ -20,11 +20,16 @@ const footerCategories = categories.slice(0, 5).map((c) => ({
   href: `/collections/${c.slug}`,
 }));
 
-const socialLinks = [
+// Icons always show. Without a URL in siteConfig.socials they render as plain (non-clickable)
+// icons, never as "#" dead links (bad for SEO and UX). Adding the URL makes them links.
+const socialLinks: { label: string; href: string; Icon: typeof InstagramIcon }[] = [
   { label: "Instagram", href: siteConfig.socials.instagram, Icon: InstagramIcon },
   { label: "TikTok", href: siteConfig.socials.tiktok, Icon: TikTokIcon },
   { label: "Facebook", href: siteConfig.socials.facebook, Icon: FacebookIcon },
-].filter((s) => s.href); // hide icons until real links are added
+];
+
+const socialIconClass =
+  "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-colors";
 
 export function Footer() {
   const { contact } = siteConfig;
@@ -38,23 +43,29 @@ export function Footer() {
         <div className="space-y-4">
           <Logo light />
           <p className="max-w-xs text-sm leading-relaxed">{siteConfig.description}</p>
-          {socialLinks.length > 0 && (
-            <ul className="flex gap-3">
-              {socialLinks.map(({ label, href, Icon }) => (
-                <li key={label}>
+          <ul className="flex gap-3" aria-label="Social media">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <li key={label}>
+                {href ? (
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-brand-accent hover:text-brand-accent"
+                    aria-label={`Moon Curtains on ${label}`}
+                    className={`${socialIconClass} hover:border-brand-accent hover:text-brand-accent`}
                   >
                     <Icon className="h-5 w-5" />
                   </a>
-                </li>
-              ))}
-            </ul>
-          )}
+                ) : (
+                  // TODO: add the real profile URL in siteConfig.socials
+                  <span className={socialIconClass} title={`${label} coming soon`}>
+                    <Icon className="h-5 w-5" />
+                    <span className="sr-only">{label} (coming soon)</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Quick links */}
