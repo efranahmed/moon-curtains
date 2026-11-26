@@ -10,10 +10,11 @@ Tick the box when a step is committed.
 - [x] Install Node.js + Git, `npm install`, `npm run dev` works, first commit
 
 ## Step 2: Layout shell
-- [ ] Brand colors + fonts from the logo
-- [ ] Header (logo, nav, WhatsApp button, call icon, mobile menu)
-- [ ] Footer
-- [ ] Floating WhatsApp button + mobile bottom CTA bar
+- [x] Fonts (Inter + Playfair Display), icon set, Container
+- [ ] Brand colors + real logo (waiting for logo file; text wordmark for now)
+- [x] Header (logo, nav, WhatsApp button, call icon, mobile drawer menu)
+- [x] Footer
+- [x] Floating WhatsApp button (desktop) + mobile bottom CTA bar
 
 ## Step 3: Home page (one section per sub-step)
 - [ ] Hero → Trust bar → Shop by category → Shop by room → Best sellers
