@@ -111,3 +111,41 @@ export function TikTokIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function RulerIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <rect x="2.5" y="8" width="19" height="8" rx="1.5" />
+      <path d="M6 8v3M9.5 8v4M13 8v3M16.5 8v4" />
+    </svg>
+  );
+}
+
+export function ToolsIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M14.5 6.5a4 4 0 0 0 5 5l-8.8 8.8a2 2 0 0 1-2.9-2.9l8.8-8.8a4 4 0 0 0-2.1-2.1Z" />
+      <path d="M14.5 6.5 17 4l3 3-2.5 2.5" />
+    </svg>
+  );
+}
+
+export function ScissorsIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="6" cy="7" r="2.5" />
+      <circle cx="6" cy="17" r="2.5" />
+      <path d="M8.2 8.3 20 18M8.2 15.7 20 6" />
+    </svg>
+  );
+}
+
+export function StoreIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4 9.5V20h16V9.5" />
+      <path d="M3 4h18l1 4.5a3 3 0 0 1-5.5 1.5 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A3 3 0 0 1 2 8.5L3 4Z" />
+      <path d="M9.5 20v-5h5v5" />
+    </svg>
+  );
+}
