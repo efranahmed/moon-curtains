@@ -23,7 +23,8 @@ Tick the box when a step is committed.
 - [x] Shop by room (mobile swipe row, links to /collections?room=)
 - [ ] Best sellers (needs products, do after Step 4 sample data)
 - [x] How it works
-- [ ] Before/After + gallery → Reels → Testimonials
+- [x] Our Work gallery (mosaic + CTA tile; before/after needs photo pairs)
+- [ ] Reels → Testimonials
 - [ ] Offer banner → Showroom visit (map) → Final CTA
 
 ## Step 4: Catalog

@@ -9,6 +9,16 @@ export interface RoomInfo {
   image: string;
 }
 
+export interface GalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  /** Shown in the home page "Our Work" section. */
+  featured?: boolean;
+}
+
 export interface Category {
   slug: string;
   name: string;
