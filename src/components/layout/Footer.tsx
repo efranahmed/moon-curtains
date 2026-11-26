@@ -7,7 +7,6 @@ import {
   ClockIcon,
   FacebookIcon,
   InstagramIcon,
-  MailIcon,
   MapPinIcon,
   PhoneIcon,
   TikTokIcon,
@@ -107,12 +106,6 @@ export function Footer() {
             >
               <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
               WhatsApp us
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${contact.email}`} className="flex gap-3 hover:text-brand-accent">
-              <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
-              {contact.email}
             </a>
           </li>
         </FooterColumn>

@@ -18,7 +18,6 @@ export function LocalBusinessJsonLd() {
     logo: `${siteUrl}/images/brand/logo-full.png`,
     image: `${siteUrl}/images/brand/og-image.jpg`,
     telephone: `+${contact.whatsapp}`,
-    email: contact.email,
     priceRange: "AED",
     currenciesAccepted: "AED",
     address: {

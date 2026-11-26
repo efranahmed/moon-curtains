@@ -13,7 +13,6 @@ export const siteConfig = {
   contact: {
     whatsapp: "971504026448", // digits only, with country code, no + or spaces
     phone: "+971 50 402 6448", // same number as WhatsApp (TODO: confirm it also takes calls)
-    email: "info@mooncurtains.ae", // TODO
     address: "Shop FBO-13.06, Dragon Mart 1, International City, Dubai, UAE",
     // Same address split into fields for Google structured data (keep in sync with `address`)
     addressParts: {
