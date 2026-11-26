@@ -30,9 +30,9 @@ Tick the box when a step is committed.
 - [x] Offer banner (dummy offer dev-only) + Final CTA
 
 ## Step 4: Catalog
-- [ ] Sample data in `src/data/`
-- [ ] ProductCard, Collections page, Category page + filters
-- [ ] Product detail page + "Order on WhatsApp"
+- [x] Sample data in `src/data/` (16 dummy products, launch blocker: replace)
+- [x] ProductCard, Collections page, Category page + room/color filters
+- [x] Product detail page + "Order on WhatsApp" + Product/Breadcrumb JSON-LD
 
 ## Step 5: Other pages
 - [ ] Custom, Gallery, About, Contact (+ enquiry API), FAQ, Ad landing page template
@@ -42,7 +42,8 @@ Tick the box when a step is committed.
 
 ## Step 7: SEO + tracking + performance
 - [x] Metadata, OpenGraph, canonical, sitemap, robots, manifest, LocalBusiness schema (done early)
-- [ ] Product/FAQ/Breadcrumb schema (with Step 4/5 pages)
+- [x] Product + Breadcrumb schema
+- [ ] FAQ schema (with /faq page)
 - [ ] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks
 - [ ] Lighthouse ≥ 90 on mobile, privacy policy (must mention WhatsApp contact, Google Maps embed cookies, ad pixels)
 

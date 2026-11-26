@@ -7,7 +7,7 @@ Search the code for `TODO` to find each place.
 ## Must have before launch
 - [ ] **Domain**: owner will buy `.ae` (recommended; may need a trade-license copy). Optionally also buy `.com` and redirect it. Update `url` in `src/config/site.ts` (and `NEXT_PUBLIC_SITE_URL` on Vercel).
 - [ ] **Opening hours**: currently dummy "Sat–Thu 10:00–22:00". Update `hours` + `openingHours` in `src/config/site.ts` (also used by Google structured data).
-- [ ] **Products**: at least 5–10 real products (name, code, fabric, colors, starting price AED/m, photos). Needed for the catalog (Step 4).
+- [ ] **Products**: the catalog has 16 DUMMY products (`src/data/products.ts`) with made-up names, codes (MC-W01…), prices and stand-in photos. Replace with real products (name, code, fabric, colors, starting price AED/m or /m², 2+ photos each) before launch.
 - [ ] **Category names**: 8 provisional names in `src/data/categories.ts` (Wave, Sheer, Blackout & Sheer, Classic & Royal, Swag & Valance, Majlis, Pinch Pleat, Vertical Blinds). Confirm, remove any not sold, and add missing ones (Roller/Roman blinds, motorized, rods/tracks?).
 - [ ] **Trust promises**: confirm free measurement (all of Dubai?), installation included, delivery time ("3–7 days" in How It Works), and reply speed. Files: `TrustBar.tsx`, `HowItWorks.tsx`, `announcement` in `site.ts`.
 - [ ] **Phone for calls**: assumed the same as WhatsApp (+971 50 402 6448). Confirm.

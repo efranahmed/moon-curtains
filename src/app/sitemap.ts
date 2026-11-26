@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/data/categories";
+import { products } from "@/data/products";
 import { siteUrl } from "@/lib/seo";
 
 // /sitemap.xml: tells Google every public page. Add new routes here (see CLAUDE.md SEO rules).
@@ -31,6 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
       images: [`${siteUrl}${c.image}`],
+    })),
+    ...products.map((p) => ({
+      url: `${siteUrl}/products/${p.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+      images: p.images.map((i) => `${siteUrl}${i.src}`),
     })),
   ];
 }
