@@ -11,7 +11,7 @@ Tick the box when a step is committed.
 
 ## Step 2: Layout shell
 - [x] Fonts (Inter + Playfair Display), icon set, Container
-- [ ] Brand colors + real logo (waiting for logo file; text wordmark for now)
+- [x] Brand colors (navy #07233f + gold #d1a037) + real logo, favicon, OG image
 - [x] Header (logo, nav, WhatsApp button, call icon, mobile drawer menu)
 - [x] Footer
 - [x] Floating WhatsApp button (desktop) + mobile bottom CTA bar

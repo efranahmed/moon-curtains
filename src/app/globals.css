@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Brand design tokens.
- * Colors are placeholders until we pick them from the Moon Curtains logo.
+ * Brand design tokens, sampled from the Moon Curtains logo (navy + gold).
  * Use them in Tailwind as: bg-brand, text-brand-accent, bg-surface, etc.
+ * NOTE: gold (brand-accent) is low-contrast on light backgrounds. Use it for
+ * icons, lines and hover states, and use brand-accent-dark for gold text on light bg.
  */
 @theme {
-  --color-brand: #1f3b34;
-  --color-brand-light: #2e5a4f;
-  --color-brand-dark: #142824;
-  --color-brand-accent: #c9a27e;
-  --color-surface: #faf7f2;
-  --color-ink: #1c1c1c;
-  --color-muted: #6b6b6b;
-  --color-line: #e7e1d8;
+  --color-brand: #07233f;
+  --color-brand-light: #12385e;
+  --color-brand-dark: #041729;
+  --color-brand-accent: #d1a037;
+  --color-brand-accent-light: #e8c36a;
+  --color-brand-accent-dark: #9a7320;
+  --color-surface: #fbf9f5;
+  --color-ink: #14202e;
+  --color-muted: #5f6b78;
+  --color-line: #e6e0d4;
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1da851;
 }
@@ -22,6 +25,7 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif; /* logo wordmark */
 }
 
 html {

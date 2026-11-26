@@ -76,7 +76,7 @@ export function MobileMenu() {
                     <Link
                       href={item.href}
                       className={`flex items-center justify-between py-4 text-lg font-medium ${
-                        pathname.startsWith(item.href) ? "text-brand-accent" : "text-ink"
+                        pathname.startsWith(item.href) ? "text-brand-accent-dark" : "text-ink"
                       }`}
                     >
                       {item.label} <ChevronRightIcon className="h-5 w-5 text-muted" />

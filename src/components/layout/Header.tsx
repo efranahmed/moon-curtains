@@ -18,7 +18,7 @@ export function Header() {
 
       <div className="border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
         <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
-          <Logo />
+          <Logo priority />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-8">
@@ -26,7 +26,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm font-medium text-ink transition-colors hover:text-brand-accent"
+                    className="text-sm font-medium text-ink transition-colors hover:text-brand-accent-dark"
                   >
                     {item.label}
                   </Link>

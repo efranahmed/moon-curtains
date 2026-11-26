@@ -1,21 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { MoonIcon } from "@/components/ui/Icons";
 
-// TODO: replace the text wordmark with the real logo once it is added to
-// public/images/brand/ (use next/image with priority).
-export function Logo({ light = false }: { light?: boolean }) {
+// Horizontal logo: moon + curtain icon (image) with the wordmark set in Cinzel,
+// matching the official logo. Horizontal fits a slim mobile header far better
+// than the square original (public/images/brand/logo-full.png).
+// `light` = for dark backgrounds (footer): white curtains + white text.
+export function Logo({ light = false, priority = false }: { light?: boolean; priority?: boolean }) {
   return (
-    <Link href="/" aria-label={`${siteConfig.name} home`} className="flex items-center gap-2">
-      <MoonIcon className="h-7 w-7 text-brand-accent" />
-      <span className="leading-none">
+    <Link href="/" aria-label={`${siteConfig.name} home`} className="flex shrink-0 items-center gap-2">
+      <Image
+        src={light ? "/images/brand/logo-icon-light.png" : "/images/brand/logo-icon.png"}
+        alt=""
+        width={204}
+        height={192}
+        priority={priority}
+        className="h-10 w-auto sm:h-11"
+      />
+      <span className="flex flex-col leading-none">
         <span
-          className={`block whitespace-nowrap font-serif text-lg font-semibold tracking-wide sm:text-xl ${light ? "text-white" : "text-brand"}`}
+          className={`font-display text-[22px] font-bold tracking-[0.06em] sm:text-2xl ${light ? "text-white" : "text-brand"}`}
         >
-          Moon Curtains
+          MOON
         </span>
-        <span className={`block text-[10px] uppercase tracking-[0.25em] ${light ? "text-white/70" : "text-muted"}`}>
-          Dubai
+        <span
+          className={`mt-0.5 text-[10px] font-medium uppercase tracking-[0.32em] ${light ? "text-brand-accent-light" : "text-brand"}`}
+        >
+          Curtains
         </span>
       </span>
     </Link>

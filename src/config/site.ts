@@ -4,6 +4,7 @@
 export const siteConfig = {
   name: "Moon Curtains",
   tagline: "Luxury Curtains Made for Dubai Homes",
+  slogan: "Quality Curtains • Beautiful Spaces", // from the brand banner
   description:
     "Custom and ready-made curtains, blinds and drapes in Dubai. Free home measurement and installation. Chat with us on WhatsApp.",
   url: "https://mooncurtains.ae", // TODO: real domain
