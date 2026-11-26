@@ -36,7 +36,8 @@ Tick the box when a step is committed.
 
 ## Step 5: Other pages
 - [x] Contact (contact cards, WhatsApp enquiry form, showroom map)
-- [ ] Custom, Gallery, About, FAQ, Ad landing page template
+- [x] FAQ (14 Q&As, accordion, FAQPage schema)
+- [ ] Custom, Gallery, About, Ad landing page template
 
 ## Step 6: Sanity CMS
 - [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook
@@ -44,7 +45,7 @@ Tick the box when a step is committed.
 ## Step 7: SEO + tracking + performance
 - [x] Metadata, OpenGraph, canonical, sitemap, robots, manifest, LocalBusiness schema (done early)
 - [x] Product + Breadcrumb schema
-- [ ] FAQ schema (with /faq page)
+- [x] FAQ schema
 - [ ] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks
 - [ ] Lighthouse ≥ 90 on mobile, privacy policy (must mention WhatsApp contact, Google Maps embed cookies, ad pixels)
 

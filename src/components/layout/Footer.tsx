@@ -70,7 +70,7 @@ export function Footer() {
 
         {/* Quick links */}
         <FooterColumn title="Quick Links">
-          {siteConfig.nav.map((item) => (
+          {[...siteConfig.nav, { label: "FAQ", href: "/faq" }].map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="hover:text-brand-accent">
                 {item.label}
