@@ -35,9 +35,10 @@ src/
     product/             # ProductCard, ProductGallery, ProductFilters, ...
     ui/                  # small reusable primitives (Button, Container, SectionHeading, ...)
     common/              # shared non-UI helpers (PagePlaceholder, ...)
+    seo/                 # JSON-LD structured data components
   config/site.ts         # business info: phone, WhatsApp, address, hours, socials, nav
   data/                  # temporary sample data (replaced by Sanity in Step 6)
-  lib/                   # pure helpers: whatsapp.ts, analytics.ts, utils.ts
+  lib/                   # pure helpers: whatsapp.ts, seo.ts, analytics.ts, utils.ts
   hooks/                 # React hooks
   types/                 # shared TypeScript types
 public/
@@ -77,6 +78,24 @@ Rules for placing files:
 - Names: components in `PascalCase.tsx`, helpers in `camelCase.ts`, routes and folders in `kebab-case`.
 - Keep components under ~150 lines. Split them when they grow.
 - Content and copy in English, short and benefit-focused, with a clear CTA in every section.
+
+## 5b. SEO rules (MANDATORY for every page, section and image)
+Target searches: "curtains Dubai", "blackout curtains Dubai", "majlis curtains", "curtain shop Dragon Mart", etc.
+- **Every page exports metadata** via `pageMetadata()` from `src/lib/seo.ts`: a unique title (≤ 60 chars, keyword first, e.g. "Blackout Curtains in Dubai") and a unique description (120–160 chars, mentions Dubai + a benefit + CTA). Dynamic routes use `generateMetadata`.
+- **Canonical URL** on every page (`pageMetadata` sets it). Ad landing pages (`/lp/*`) are `noindex` (duplicate content).
+- **Headings:** exactly one `<h1>` per page containing the main keyword. Sections use `<h2>`, items `<h3>`. Never skip levels or style a `<div>` as a heading.
+- **Semantic HTML:** `<header> <nav> <main> <section aria-labelledby> <footer>`, lists as `<ul>/<ol>`, links as `<a>`/`<Link>` (never `onClick` divs).
+- **Images:**
+  - Descriptive kebab-case file names with keywords (`majlis-sheer-curtains-dubai.webp`, not `IMG_1234.jpg`).
+  - Meaningful `alt` text that describes the photo (style + color + room). Use `alt=""` only for decorative images.
+  - WebP, ≤ 300 KB, max 1600 px wide. Always `next/image` with correct `width/height` or `fill` + `sizes` (prevents layout shift, CLS).
+  - `priority` only on the above-the-fold hero image. Everything else lazy-loads.
+- **Internal links:** link categories ↔ products ↔ gallery with descriptive anchor text ("Explore blackout curtains", not "click here").
+- **Structured data (JSON-LD):** LocalBusiness on every page (`src/components/seo/`). Add `Product` schema on product pages, `FAQPage` on /faq and `BreadcrumbList` on category/product pages. Data must match visible content and must be true (no fake reviews or ratings).
+- **New routes** must be added to `src/app/sitemap.ts`. Private/utility routes are disallowed in `src/app/robots.ts`.
+- **Performance is SEO:** keep Lighthouse SEO and Performance ≥ 90 on mobile. No heavy client JS. Prefer Server Components and static generation (`generateStaticParams`).
+- **Content:** real, specific copy about Dubai (areas, villas, majlis, heat and sun). No keyword stuffing, no duplicate text across pages.
+- Business name, address and phone (NAP) must be identical everywhere (always from `siteConfig`).
 
 ## 6. Security rules
 - **No passwords, payments or card data, ever.** The site has no login, cart or checkout. Do not add them.
