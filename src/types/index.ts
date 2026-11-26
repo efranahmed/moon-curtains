@@ -51,21 +51,38 @@ export interface Category {
   image: string;
 }
 
+export interface ProductColor {
+  name: string;
+  /** Swatch color, e.g. "#e8e0d0". */
+  hex: string;
+}
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+}
+
 export interface Product {
   slug: string;
+  /** Shop code the staff use on WhatsApp, e.g. "MC-W01". */
   code: string;
   name: string;
   categorySlug: string;
   fabric: string;
-  colors: string[];
+  colors: ProductColor[];
   rooms: Room[];
+  /** Light blocking in %, e.g. 100 for full blackout. */
   blackoutPercent?: number;
-  images: string[];
-  /** Starting price in AED per meter. */
+  /** First image is the main/card image. */
+  images: ProductImage[];
+  /** Starting price in AED per priceUnit. */
   startingPrice?: number;
+  priceUnit: "m" | "sqm";
   /** false = show "Ask for price" instead of the number. */
   showPrice: boolean;
   featured?: boolean;
   isNew?: boolean;
-  description?: string;
+  description: string;
+  /** Short selling points shown as a checklist on the product page. */
+  features: string[];
 }
