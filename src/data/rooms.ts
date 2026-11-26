@@ -28,3 +28,13 @@ export const rooms: RoomInfo[] = [
     image: "/images/gallery/vertical-blinds-office.webp",
   },
 ];
+
+/** Display labels for every room type (filters, product pages). */
+export const roomLabels: Record<RoomInfo["slug"], string> = {
+  living: "Living Room",
+  bedroom: "Bedroom",
+  majlis: "Majlis",
+  office: "Office",
+  kids: "Kids Room",
+  dining: "Dining Room",
+};
