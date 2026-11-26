@@ -93,7 +93,7 @@ export function MobileMenu() {
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp py-3.5 font-semibold text-white"
               >
-                <WhatsAppIcon className="h-5 w-5" /> WhatsApp for Free Quote
+                <WhatsAppIcon className="h-5 w-5" /> Book a Free Measurement
               </a>
               <a
                 href={phoneLink()}

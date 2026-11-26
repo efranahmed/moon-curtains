@@ -9,7 +9,7 @@ export const siteConfig = {
     "Custom and ready-made curtains, blinds and drapes in Dubai. Free home measurement and installation. Chat with us on WhatsApp.",
   url: "https://mooncurtains.ae", // TODO: real domain
   announcement: "Free home measurement & installation across Dubai", // TODO: confirm offer
-  defaultWhatsAppMessage: "Hi Moon Curtains, I'd like a free quote for curtains.",
+  defaultWhatsAppMessage: "Hi Moon Curtains, I'd like to book a free measurement for my curtains.",
   contact: {
     whatsapp: "971504026448", // digits only, with country code, no + or spaces
     phone: "+971 50 402 6448", // same number as WhatsApp (TODO: confirm it also takes calls)

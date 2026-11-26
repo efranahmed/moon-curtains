@@ -48,10 +48,10 @@ export function Header() {
               href={whatsappLink(siteConfig.defaultWhatsAppMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-dark sm:flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-dark sm:flex"
             >
               <WhatsAppIcon className="h-5 w-5" />
-              Free Quote
+              Book Free Measurement
             </a>
 
             {/* Icon-only WhatsApp on very small screens */}

@@ -49,7 +49,7 @@ export function Hero() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="whatsapp" external>
               <WhatsAppIcon className="h-5 w-5" />
-              Get a Free Quote
+              Book a Free Measurement
             </ButtonLink>
             <ButtonLink href="/collections" variant="outline">
               Browse Designs
