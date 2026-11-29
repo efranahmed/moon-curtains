@@ -4,6 +4,7 @@ import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { categories } from "@/data/categories";
 import { whatsappLink } from "@/lib/whatsapp";
+import { buttonBase } from "@/components/ui/ButtonLink";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 // Enquiry form that hands off to WhatsApp: the answers become a pre-filled message.
@@ -142,7 +143,7 @@ export function EnquiryForm() {
 
       <button
         type="submit"
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+        className={`${buttonBase} w-full bg-brand text-white hover:bg-brand-light`}
       >
         <WhatsAppIcon className="h-5 w-5" />
         Send on WhatsApp

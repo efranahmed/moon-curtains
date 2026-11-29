@@ -1,12 +1,19 @@
 import Link from "next/link";
 
-type Variant = "whatsapp" | "primary" | "outline" | "outline-light";
+// Premium button style: rectangular (2px radius), small uppercase letter-spaced label.
+// Brand navy is the main action colour. WhatsApp green is reserved for the mobile
+// bottom bar + floating button, where it instantly signals "WhatsApp".
+type Variant = "primary" | "light" | "outline" | "outline-light";
 
 const variants: Record<Variant, string> = {
-  whatsapp: "bg-whatsapp text-white shadow-sm hover:bg-whatsapp-dark",
-  primary: "bg-brand text-white shadow-sm hover:bg-brand-light",
+  /** Navy: main action on light backgrounds. */
+  primary: "bg-brand text-white hover:bg-brand-light",
+  /** White: main action on dark/photo backgrounds. */
+  light: "bg-white text-brand hover:bg-brand-accent-light",
+  /** Navy outline: secondary action on light backgrounds. */
   outline: "border border-brand text-brand hover:bg-brand hover:text-white",
-  "outline-light": "border border-white/70 text-white hover:bg-white hover:text-brand",
+  /** White outline: secondary action on dark backgrounds. */
+  "outline-light": "border border-white/60 text-white hover:bg-white hover:text-brand",
 };
 
 type Props = {
@@ -18,9 +25,11 @@ type Props = {
   children: React.ReactNode;
 };
 
-// Pill-shaped call-to-action link. Internal links use next/link; external ones a plain <a>.
+export const buttonBase =
+  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-sm px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-7 sm:tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent";
+
 export function ButtonLink({ href, variant = "primary", external = false, className = "", children }: Props) {
-  const classes = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${variants[variant]} ${className}`;
+  const classes = `${buttonBase} ${variants[variant]} ${className}`;
 
   if (external) {
     return (

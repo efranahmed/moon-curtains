@@ -22,7 +22,7 @@ export function MobileCTABar() {
           href={whatsappLink(siteConfig.defaultWhatsAppMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 rounded-full bg-whatsapp text-sm font-semibold text-white shadow-sm active:bg-whatsapp-dark"
+          className="flex items-center justify-center gap-2 rounded-sm bg-whatsapp text-xs font-semibold uppercase tracking-[0.12em] text-white active:bg-whatsapp-dark"
         >
           <WhatsAppIcon className="h-5 w-5" />
           WhatsApp Us

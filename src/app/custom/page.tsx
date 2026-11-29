@@ -122,7 +122,7 @@ export default function CustomPage() {
             </ul>
             <ButtonLink
               href={whatsappLink(`Hi ${siteConfig.name}, I'd like custom curtains. Can you help me choose?`)}
-              variant="whatsapp"
+              variant="primary"
               external
               className="mt-6"
             >

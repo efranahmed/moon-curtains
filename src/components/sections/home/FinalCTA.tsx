@@ -30,7 +30,7 @@ export function FinalCTA() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="whatsapp" external>
+            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="light" external>
               <WhatsAppIcon className="h-5 w-5" />
               Book a Free Measurement
             </ButtonLink>

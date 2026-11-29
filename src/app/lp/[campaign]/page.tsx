@@ -75,7 +75,7 @@ export default async function CampaignLandingPage({ params }: Props) {
             ))}
           </ul>
           <div className="mt-7">
-            <ButtonLink href={cta} variant="whatsapp" external className="w-full sm:w-auto">
+            <ButtonLink href={cta} variant="light" external className="w-full sm:w-auto">
               <WhatsAppIcon className="h-5 w-5" />
               Book My Free Measurement
             </ButtonLink>

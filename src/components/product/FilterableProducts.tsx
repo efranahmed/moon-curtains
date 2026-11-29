@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { siteConfig } from "@/config/site";
+import { buttonBase } from "@/components/ui/ButtonLink";
 import { roomLabels } from "@/data/rooms";
 import { whatsappLink } from "@/lib/whatsapp";
 import type { Product, Room } from "@/types";
@@ -103,7 +104,7 @@ export function FilterableProducts({ products }: { products: Product[] }) {
               <button
                 type="button"
                 onClick={() => router.replace(pathname, { scroll: false })}
-                className="rounded-full border border-brand px-5 py-2.5 text-sm font-semibold text-brand"
+                className={`${buttonBase} border border-brand text-brand`}
               >
                 Clear filters
               </button>
@@ -111,7 +112,7 @@ export function FilterableProducts({ products }: { products: Product[] }) {
                 href={whatsappLink(siteConfig.defaultWhatsAppMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white"
+                className={`${buttonBase} bg-brand text-white`}
               >
                 Ask on WhatsApp
               </a>

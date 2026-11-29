@@ -61,7 +61,7 @@ export function ProductInfo({ product, category }: { product: Product; category?
       </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href={orderLink} variant="whatsapp" external className="flex-1">
+        <ButtonLink href={orderLink} variant="primary" external className="flex-1">
           <WhatsAppIcon className="h-5 w-5" />
           Order on WhatsApp
         </ButtonLink>

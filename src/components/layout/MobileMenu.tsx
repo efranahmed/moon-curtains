@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { siteConfig } from "@/config/site";
+import { buttonBase } from "@/components/ui/ButtonLink";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { ChevronRightIcon, CloseIcon, MapPinIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
@@ -91,13 +92,13 @@ export function MobileMenu() {
                 href={whatsappLink(siteConfig.defaultWhatsAppMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp py-3.5 font-semibold text-white"
+                className={`${buttonBase} w-full bg-brand text-white`}
               >
                 <WhatsAppIcon className="h-5 w-5" /> Book a Free Measurement
               </a>
               <a
                 href={phoneLink()}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-brand py-3.5 font-semibold text-brand"
+                className={`${buttonBase} w-full border border-brand text-brand`}
               >
                 <PhoneIcon className="h-5 w-5" /> Call {siteConfig.contact.phone}
               </a>

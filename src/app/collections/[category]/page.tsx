@@ -72,7 +72,7 @@ export default async function CategoryPage({ params }: Props) {
               Our showroom has many more fabrics and colours. Send us a photo of your window and we&apos;ll suggest
               the best options.
             </p>
-            <ButtonLink href={enquiry} variant="whatsapp" external className="mt-5">
+            <ButtonLink href={enquiry} variant="light" external className="mt-5">
               <WhatsAppIcon className="h-5 w-5" />
               Ask About {category.name}
             </ButtonLink>

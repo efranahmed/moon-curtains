@@ -78,7 +78,7 @@ export default function FaqPage() {
           </p>
           <ButtonLink
             href={whatsappLink(`Hi ${siteConfig.name}, I have a question about curtains.`)}
-            variant="whatsapp"
+            variant="light"
             external
             className="mt-6"
           >
