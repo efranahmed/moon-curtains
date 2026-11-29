@@ -13,7 +13,6 @@ export function CountUp({ value, durationMs = 1800 }: { value: string; durationM
   useEffect(() => {
     const el = ref.current;
     if (!el || !match || Number.isNaN(target)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const [, prefix, , suffix] = match;
 
     let frame = 0;

@@ -18,19 +18,17 @@ const OVERLAP_PX = 1; // each face is drawn 1px wider on both sides so no gap sh
  * - Every 5 s: the photo becomes 12 vertical strips; each strip is a 3D triangular prism that
  *   turns 120° (left→right stagger) to reveal the next photo, then the full photo takes over again.
  *   Strips start and end on exactly the same image as the full photo, so the swap is invisible.
- * - All slides are optimised next/images; the first is priority (LCP). Reduce-motion: first photo only.
+ * - All slides are optimised next/images; the first is priority (LCP). Runs on every device (owner decision).
  */
 export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [turn, setTurn] = useState(0); // total 120° steps so far
   const [turning, setTurning] = useState(false);
-  const [still, setStill] = useState(false);
 
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const measure = () => setSize({ w: box.clientWidth, h: box.clientHeight });
     measure();
     const ro = new ResizeObserver(measure);
@@ -40,7 +38,7 @@ export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
 
   // Every 5 s: show strips, turn them, then hand back to the full photo.
   useEffect(() => {
-    if (still || slides.length < 2 || !size) return;
+    if (slides.length < 2 || !size) return;
     let doneTimer = 0;
     let startTimer = 0;
     const id = window.setInterval(() => {
@@ -53,7 +51,7 @@ export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
       window.clearTimeout(startTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [still, slides.length, size]);
+  }, [slides.length, size]);
 
   const n = slides.length;
   const mod = (a: number, m: number) => ((a % m) + m) % m;

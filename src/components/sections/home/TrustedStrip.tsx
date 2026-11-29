@@ -5,7 +5,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 // "Trusted by homes & businesses": slow, endless strip of our real install photos.
 // The list is rendered twice so the CSS marquee can loop seamlessly; the copy is aria-hidden.
-// Stops for reduce-motion users (they can scroll the strip by hand).
 export function TrustedStrip() {
   const photos = gallery.slice(0, 10);
 
@@ -20,8 +19,8 @@ export function TrustedStrip() {
         />
       </Container>
 
-      <div data-reveal="fade" data-delay="2" className="mt-10 overflow-x-auto [scrollbar-width:none] motion-safe:overflow-hidden [&::-webkit-scrollbar]:hidden">
-        <div className="flex w-max gap-3 motion-safe:animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused] sm:gap-4">
+      <div data-reveal="fade" data-delay="2" className="mt-10 overflow-hidden">
+        <div className="flex w-max gap-3 animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused] sm:gap-4">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex gap-3 sm:gap-4">
               {photos.map((p) => (
