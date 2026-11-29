@@ -21,6 +21,7 @@ export function MeasureCTA() {
       />
       <span aria-hidden className="absolute inset-0 -z-10 bg-brand-dark/85" />
       <Container className="max-w-3xl">
+        <div data-reveal="fade-up">
         {offer && (
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-accent">{offer.badge}</p>
         )}
@@ -44,6 +45,7 @@ export function MeasureCTA() {
             {siteConfig.contact.phone}
           </a>
         </p>
+        </div>
       </Container>
     </section>
   );

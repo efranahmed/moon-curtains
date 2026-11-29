@@ -9,6 +9,7 @@ import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -59,6 +60,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <FloatingContact />
+        <RevealObserver />
+        {/* Without JavaScript, scroll-reveal content must still be visible */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1}"}</style>
+        </noscript>
         <Analytics />
       </body>
     </html>

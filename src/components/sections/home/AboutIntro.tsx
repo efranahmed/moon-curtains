@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { visibleStats } from "@/data/stats";
+import { CountUp } from "@/components/motion/CountUp";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -21,7 +22,7 @@ export function AboutIntro() {
   return (
     <section aria-labelledby="about-intro-heading" className="py-14 sm:py-20">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="relative">
+        <div data-reveal="fade" className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-line sm:aspect-[4/3] lg:aspect-[4/5]">
             <Image
               src="/images/gallery/classic-cream-curtains-majlis.webp"
@@ -37,7 +38,7 @@ export function AboutIntro() {
           </div>
         </div>
 
-        <div className="pt-4 lg:pt-0">
+        <div data-reveal="fade-up" data-delay="2" className="pt-4 lg:pt-0">
           <SectionHeading
             id="about-intro-heading"
             align="left"
@@ -62,7 +63,9 @@ export function AboutIntro() {
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-serif text-4xl text-brand">{s.value}</dd>
+                  <dd className="font-serif text-4xl text-brand">
+                    <CountUp value={s.value} />
+                  </dd>
                   <dd className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-muted">{s.label}</dd>
                 </div>
               ))}

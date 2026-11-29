@@ -20,7 +20,7 @@ export function TrustedStrip() {
         />
       </Container>
 
-      <div className="mt-10 overflow-x-auto [scrollbar-width:none] motion-safe:overflow-hidden [&::-webkit-scrollbar]:hidden">
+      <div data-reveal="fade" data-delay="2" className="mt-10 overflow-x-auto [scrollbar-width:none] motion-safe:overflow-hidden [&::-webkit-scrollbar]:hidden">
         <div className="flex w-max gap-3 motion-safe:animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused] sm:gap-4">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex gap-3 sm:gap-4">

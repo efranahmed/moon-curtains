@@ -10,7 +10,7 @@ type Props = {
 export function SectionHeading({ id, eyebrow, title, text, align = "center" }: Props) {
   const alignment = align === "center" ? "mx-auto text-center" : "text-left";
   return (
-    <div className={`max-w-2xl ${alignment}`}>
+    <div data-reveal="fade-up" className={`max-w-2xl ${alignment}`}>
       {eyebrow && (
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-accent-dark">{eyebrow}</p>
       )}

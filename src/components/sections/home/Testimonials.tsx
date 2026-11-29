@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { visibleStats } from "@/data/stats";
+import { CountUp } from "@/components/motion/CountUp";
 import { visibleTestimonials } from "@/data/testimonials";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -30,7 +31,9 @@ export function Testimonials() {
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-serif text-4xl text-brand">{s.value}</dd>
+                <dd className="font-serif text-4xl text-brand">
+                  <CountUp value={s.value} />
+                </dd>
                 <dd className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-muted">{s.label}</dd>
               </div>
             ))}
@@ -40,8 +43,8 @@ export function Testimonials() {
 
       <div className="mx-auto mt-8 max-w-7xl lg:px-8">
         <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
-          {reviews.map((review) => (
-            <li key={review.name} className="w-[85%] shrink-0 snap-start sm:w-[45%] lg:w-auto">
+          {reviews.map((review, i) => (
+            <li key={review.name} data-reveal="fade-up" data-delay={(i % 4) + 1} className="w-[85%] shrink-0 snap-start sm:w-[45%] lg:w-auto">
               <figure className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6">
                 <div className="flex gap-0.5 text-brand-accent" aria-label={`Rated ${review.rating} out of 5`} role="img">
                   {Array.from({ length: 5 }, (_, i) => (

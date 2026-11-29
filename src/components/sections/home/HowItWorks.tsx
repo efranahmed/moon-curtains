@@ -19,7 +19,7 @@ export function HowItWorks({ tone = "dark" }: { tone?: "dark" | "light" }) {
       className={`py-14 sm:py-20 ${dark ? "bg-brand text-white" : "bg-surface text-brand"}`}
     >
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
+        <div data-reveal="fade-up" className="mx-auto max-w-2xl text-center">
           <p className={`text-xs font-semibold uppercase tracking-[0.25em] ${dark ? "text-brand-accent" : "text-brand-accent-dark"}`}>
             How It Works
           </p>
@@ -34,7 +34,7 @@ export function HowItWorks({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
         <ol className="mx-auto mt-10 grid max-w-md gap-8 lg:mt-14 lg:max-w-none lg:grid-cols-4 lg:gap-10">
           {steps.map(({ title, text }, i) => (
-            <li key={title} className={`border-t pt-5 ${dark ? "border-white/15" : "border-line"}`}>
+            <li key={title} data-reveal="fade-up" data-delay={i + 1} className={`border-t pt-5 ${dark ? "border-white/15" : "border-line"}`}>
               <span className={`font-serif text-4xl leading-none ${dark ? "text-brand-accent" : "text-brand-accent-dark"}`}>{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-serif text-xl">{title}</h3>
               <p className={`mt-1.5 text-sm leading-relaxed ${dark ? "text-white/70" : "text-muted"}`}>{text}</p>

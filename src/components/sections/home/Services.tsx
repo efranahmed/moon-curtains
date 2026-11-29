@@ -33,8 +33,8 @@ export function Services() {
           text="Tailored, supplied and installed across Dubai. Choose a style to see designs."
         />
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {services.map((s) => (
-            <li key={s.slug}>
+          {services.map((s, i) => (
+            <li key={s.slug} data-reveal="fade-up" data-delay={(i % 4) + 1}>
               <Link href={`/collections/${s.slug}`} className="group flex h-full flex-col overflow-hidden border border-line bg-white">
                 <span className="relative block aspect-[4/5] overflow-hidden bg-line">
                   <Image

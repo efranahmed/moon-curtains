@@ -18,7 +18,7 @@ export function Accessories() {
   return (
     <section aria-labelledby="accessories-heading" className="py-14 sm:py-20">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-line lg:order-2">
+        <div data-reveal="fade" className="relative aspect-[4/3] overflow-hidden rounded-xl bg-line lg:order-2">
           <Image
             src="/images/gallery/gold-swag-valance.webp"
             alt="Gold swag valance with tassel trim and matching curtain accessories"
@@ -35,7 +35,7 @@ export function Accessories() {
             title="Curtain Accessories"
             text="The right hardware and details make curtains look and work their best. We supply and fit everything."
           />
-          <dl className="mt-6 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
+          <dl data-reveal="fade-up" data-delay="2" className="mt-6 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
             {items.map((i) => (
               <div key={i.title} className="bg-surface p-5">
                 <dt className="font-semibold text-brand">{i.title}</dt>

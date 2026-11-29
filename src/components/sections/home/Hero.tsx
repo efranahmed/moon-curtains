@@ -4,16 +4,16 @@ import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { PhoneIcon, RulerIcon, ToolsIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { HeroSlider, type Slide } from "./HeroSlider";
+import { BillboardSlider, type BillboardSlide } from "./BillboardSlider";
 
-// Hero: rotating install photos behind a fixed message, two promise badges and two actions.
+// Hero: install photos turning like a tri-vision billboard behind a fixed message, two promise badges and two actions.
 // If an offer is active (src/data/offer.ts) it is shown as the eyebrow.
 // TODO: when the owner confirms them, replace the badges with concrete promises
 // (e.g. "X-Year Warranty", "Installed in X Days").
-const slides: Slide[] = [
-  { src: "/images/categories/classic-royal-curtains.webp", alt: "Champagne velvet curtains with tassel trim in a Dubai majlis" },
-  { src: "/images/categories/blackout-sheer-curtains.webp", alt: "Beige blackout curtains with sheer in a tall Dubai room" },
-  { src: "/images/categories/wave-curtains.webp", alt: "Ivory wave curtains on a ceiling track in a Dubai villa" },
+const slides: BillboardSlide[] = [
+  { src: "/images/categories/classic-royal-curtains.webp", alt: "Champagne velvet curtains with tassel trim in a Dubai majlis", width: 1125, height: 1500 },
+  { src: "/images/categories/blackout-sheer-curtains.webp", alt: "Beige blackout curtains with sheer in a tall Dubai room", width: 1126, height: 1500 },
+  { src: "/images/categories/wave-curtains.webp", alt: "Ivory wave curtains on a ceiling track in a Dubai villa", width: 1126, height: 1500 },
 ];
 
 const badges = [
@@ -26,7 +26,7 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-brand-dark">
-      <HeroSlider slides={slides} />
+      <BillboardSlider slides={slides} />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20 lg:bg-gradient-to-r lg:from-brand-dark/90 lg:via-brand-dark/55 lg:to-transparent" />
 
       <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pb-14 pt-24 text-white sm:min-h-[640px] lg:justify-center lg:pb-20">
