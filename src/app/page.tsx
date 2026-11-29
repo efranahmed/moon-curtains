@@ -8,7 +8,6 @@ import { ProjectGallery } from "@/components/sections/home/ProjectGallery";
 import { ShopByRoom } from "@/components/sections/home/ShopByRoom";
 import { Showroom } from "@/components/sections/home/Showroom";
 import { Testimonials } from "@/components/sections/home/Testimonials";
-import { TrustBar } from "@/components/sections/home/TrustBar";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,7 +24,6 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <TrustBar />
       <CategoryGrid />
       <OfferBanner />
       <BestSellers />
