@@ -9,7 +9,11 @@ import { useEffect, useRef, useState } from "react";
 // - Fallback: if it still isn't playing after 1.5 s, a ▶ button appears (one tap always works).
 // - Pauses while scrolled off screen (saves battery + data), resumes when visible.
 // - Respects "reduce motion": stays paused on the poster frame.
-export function HeroVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+// - Two formats: WebM/VP9 first (Chrome/Brave/Android decode it in software, so it works even
+//   when a phone's hardware H.264 decoder fails), MP4/H.264 Main profile as fallback (iPhone).
+type Props = { webm: string; mp4: string; poster: string; label: string };
+
+export function HeroVideo({ webm, mp4, poster, label }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [blocked, setBlocked] = useState(false);
 
@@ -36,6 +40,10 @@ export function HeroVideo({ src, poster, label }: { src: string; poster: string;
 
     const onPlaying = () => setBlocked(false);
     video.addEventListener("playing", onPlaying);
+    // If every source fails to load/decode, show the ▶ button instead of a frozen poster.
+    const lastSource = video.querySelector("source:last-of-type");
+    const onSourceError = () => setBlocked(true);
+    lastSource?.addEventListener("error", onSourceError);
 
     // Retry on the first user interaction if autoplay was blocked.
     const events = ["touchstart", "pointerdown", "scroll", "keydown"] as const;
@@ -65,6 +73,7 @@ export function HeroVideo({ src, poster, label }: { src: string; poster: string;
       window.clearTimeout(fallback);
       observer.disconnect();
       video.removeEventListener("playing", onPlaying);
+      lastSource?.removeEventListener("error", onSourceError);
       events.forEach((e) => window.removeEventListener(e, onFirstInteraction));
     };
   }, []);
@@ -82,7 +91,8 @@ export function HeroVideo({ src, poster, label }: { src: string; poster: string;
         poster={poster}
         aria-label={label}
       >
-        <source src={src} type="video/mp4" />
+        <source src={webm} type='video/webm; codecs="vp9"' />
+        <source src={mp4} type="video/mp4" />
       </video>
 
       {blocked && (

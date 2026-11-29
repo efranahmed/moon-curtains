@@ -8,7 +8,8 @@ import { HeroVideo } from "./HeroVideo";
 // low-res, so it is never stretched full-width where it would look blurry).
 // TODO: a higher-resolution original (not sent via WhatsApp) would look sharper.
 const video = {
-  src: "/videos/red-wave-curtains-opening-dubai.mp4",
+  webm: "/videos/red-wave-curtains-opening-dubai.webm",
+  mp4: "/videos/red-wave-curtains-opening-dubai.mp4",
   poster: "/images/hero/red-wave-curtains-poster.webp",
   label: "Red wave curtains opening in a bright Dubai home, installed by Moon Curtains",
 };
@@ -24,7 +25,7 @@ export function Hero() {
         {/* Video */}
         <div className="relative lg:order-2">
           <div className="relative aspect-[4/5] max-h-[78vh] w-full overflow-hidden lg:max-h-[80vh]">
-            <HeroVideo src={video.src} poster={video.poster} label={video.label} />
+            <HeroVideo webm={video.webm} mp4={video.mp4} poster={video.poster} label={video.label} />
             {/* Mobile: dark gradient so the overlaid heading stays readable */}
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/25 to-transparent lg:hidden" />
           </div>
