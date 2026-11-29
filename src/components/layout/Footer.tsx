@@ -36,8 +36,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    // pb-24 on mobile leaves room for the fixed bottom CTA bar
-    <footer className="mt-16 bg-brand pb-24 text-white/80 lg:pb-0">
+    <footer className="mt-16 bg-brand text-white/80">
       <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
         {/* Brand */}
         <div className="space-y-4">

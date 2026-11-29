@@ -1,53 +1,70 @@
-import { preload } from "react-dom";
 import { siteConfig } from "@/config/site";
-import { HeroVideo } from "./HeroVideo";
+import { visibleOffer } from "@/data/offer";
+import { phoneLink, whatsappLink } from "@/lib/whatsapp";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Container } from "@/components/ui/Container";
+import { PhoneIcon, RulerIcon, ToolsIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { HeroSlider, type Slide } from "./HeroSlider";
 
-// Video hero (portrait 4:5 clip, ~0.6 MB). Starts as the curtains begin to open (no static intro).
-// Mobile: video fills the first screen, heading overlaid at the bottom.
-// Desktop: split layout, heading left, framed video right (the clip is portrait and
-// low-res, so it is never stretched full-width where it would look blurry).
-// TODO: a higher-resolution original (not sent via WhatsApp) would look sharper.
-const video = {
-  webm: "/videos/red-wave-curtains-opening-dubai-v2.webm",
-  mp4: "/videos/red-wave-curtains-opening-dubai-v2.mp4",
-  poster: "/images/hero/red-wave-curtains-poster-v2.webp",
-  label: "Red wave curtains opening in a bright Dubai home, installed by Moon Curtains",
-};
+// Hero: rotating install photos behind a fixed message, two promise badges and two actions.
+// If an offer is active (src/data/offer.ts) it is shown as the eyebrow.
+// TODO: when the owner confirms them, replace the badges with concrete promises
+// (e.g. "X-Year Warranty", "Installed in X Days").
+const slides: Slide[] = [
+  { src: "/images/categories/classic-royal-curtains.webp", alt: "Champagne velvet curtains with tassel trim in a Dubai majlis" },
+  { src: "/images/categories/blackout-sheer-curtains.webp", alt: "Beige blackout curtains with sheer in a tall Dubai room" },
+  { src: "/images/categories/wave-curtains.webp", alt: "Ivory wave curtains on a ceiling track in a Dubai villa" },
+];
+
+const badges = [
+  { Icon: RulerIcon, label: "Free Home", strong: "Measurement" },
+  { Icon: ToolsIcon, label: "Professional", strong: "Installation" },
+];
 
 export function Hero() {
-  // The poster is the first thing painted (LCP): fetch it early.
-  preload(video.poster, { as: "image", fetchPriority: "high" });
+  const offer = visibleOffer();
 
   return (
-    <section aria-labelledby="hero-heading" className="relative bg-surface">
-      {/* Not <Container>: on mobile the video must run edge to edge (no side padding). */}
-      <div className="mx-auto w-full max-w-7xl lg:grid lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14 lg:px-8 lg:py-14">
-        {/* Video */}
-        <div className="relative lg:order-2">
-          <div className="relative aspect-[4/5] max-h-[78vh] w-full overflow-hidden lg:max-h-[80vh]">
-            <HeroVideo webm={video.webm} mp4={video.mp4} poster={video.poster} label={video.label} />
-            {/* Mobile: dark gradient so the overlaid heading stays readable */}
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/25 to-transparent lg:hidden" />
-          </div>
-          {/* Desktop: thin offset gold frame */}
-          <span aria-hidden className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full border border-brand-accent/60 lg:block" />
-        </div>
+    <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-brand-dark">
+      <HeroSlider slides={slides} />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20 lg:bg-gradient-to-r lg:from-brand-dark/90 lg:via-brand-dark/55 lg:to-transparent" />
 
-        {/* Text: overlaid on the video on mobile, beside it on desktop */}
-        <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-8 text-white sm:px-8 lg:static lg:order-1 lg:p-0 lg:text-brand">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-accent-light lg:text-brand-accent-dark">
-            Dubai Curtain Showroom
+      <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pb-14 pt-24 text-white sm:min-h-[640px] lg:justify-center lg:pb-20">
+        <div className="max-w-xl">
+          <p className="inline-block border border-brand-accent/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-accent-light">
+            {offer ? offer.title : "Dubai Curtain Showroom"}
           </p>
-          <h1 id="hero-heading" className="mt-3 font-serif text-[34px] leading-[1.1] sm:text-5xl lg:text-6xl">
-            {siteConfig.tagline}
+          <h1 id="hero-heading" className="mt-4 font-serif text-[36px] leading-[1.08] sm:text-5xl lg:text-6xl">
+            Made-to-Measure Curtains &amp; Blinds in Dubai
           </h1>
-          <span aria-hidden className="mt-5 block h-px w-12 bg-brand-accent" />
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-lg lg:text-muted">
-            Blackout, sheer and motorized curtains tailored to your windows, with free home measurement and
-            professional installation.
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80 sm:text-lg">
+            Designed, tailored and installed by our own team, from a single window to a full villa.
           </p>
+
+          <ul className="mt-6 grid max-w-sm grid-cols-2 gap-3">
+            {badges.map(({ Icon, label, strong }) => (
+              <li key={strong} className="flex items-center gap-2.5 border border-white/20 bg-white/5 px-3 py-2.5 backdrop-blur-sm">
+                <Icon className="h-6 w-6 shrink-0 text-brand-accent" />
+                <span className="text-xs leading-tight text-white/80">
+                  {label}
+                  <strong className="block text-sm font-semibold text-white">{strong}</strong>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="light" external>
+              <WhatsAppIcon className="h-4 w-4" />
+              Get a Quote
+            </ButtonLink>
+            <ButtonLink href={phoneLink()} variant="outline-light">
+              <PhoneIcon className="h-4 w-4" />
+              Call Now
+            </ButtonLink>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

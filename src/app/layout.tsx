@@ -8,8 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
 import { Footer } from "@/components/layout/Footer";
-import { MobileCTABar } from "@/components/layout/MobileCTABar";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { FloatingContact } from "@/components/layout/FloatingContact";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -59,8 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
-        <WhatsAppFloat />
-        <MobileCTABar />
+        <FloatingContact />
         <Analytics />
       </body>
     </html>

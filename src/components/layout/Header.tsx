@@ -75,15 +75,18 @@ export function Header() {
               <PhoneIcon className="h-4 w-4" />
               {siteConfig.contact.phone}
             </a>
-            <a
-              href={quote}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${buttonBase} hidden min-h-11 bg-brand px-5 text-white hover:bg-brand-light sm:inline-flex`}
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              Get A Quote
-            </a>
+            {/* Wrapper controls visibility: buttonBase sets inline-flex, which would override "hidden". */}
+            <span className="hidden sm:block">
+              <a
+                href={quote}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${buttonBase} min-h-11 bg-brand px-5 text-white hover:bg-brand-light`}
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Get A Quote
+              </a>
+            </span>
             <MobileMenu />
           </div>
         </Container>
