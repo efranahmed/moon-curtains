@@ -1,12 +1,10 @@
-import { siteConfig } from "@/config/site";
 import { visibleOffer } from "@/data/offer";
-import { phoneLink, whatsappLink } from "@/lib/whatsapp";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { PhoneIcon, RulerIcon, ToolsIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { RulerIcon, ToolsIcon } from "@/components/ui/Icons";
 import { BillboardSlider, type BillboardSlide } from "./BillboardSlider";
 
-// Hero: install photos turning like a tri-vision billboard behind a fixed message, two promise badges and two actions.
+// Hero: install photos turning like a tri-vision billboard behind a fixed message and two promise badges.
+// No buttons here (owner request): the header "Get a Quote" and floating WhatsApp/Call buttons cover it.
 // If an offer is active (src/data/offer.ts) it is shown as the eyebrow.
 // TODO: when the owner confirms them, replace the badges with concrete promises
 // (e.g. "X-Year Warranty", "Installed in X Days").
@@ -29,7 +27,7 @@ export function Hero() {
       <BillboardSlider slides={slides} />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20 lg:bg-gradient-to-r lg:from-brand-dark/90 lg:via-brand-dark/55 lg:to-transparent" />
 
-      <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pb-14 pt-24 text-white sm:min-h-[640px] lg:justify-center lg:pb-20">
+      <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pb-36 pt-24 sm:pb-14 text-white sm:min-h-[640px] lg:justify-center lg:pb-20">
         <div className="max-w-xl">
           <p className="inline-block border border-brand-accent/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-accent-light">
             {offer ? offer.title : "Dubai Curtain Showroom"}
@@ -52,17 +50,6 @@ export function Hero() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="light" external>
-              <WhatsAppIcon className="h-4 w-4" />
-              Get a Quote
-            </ButtonLink>
-            <ButtonLink href={phoneLink()} variant="outline-light">
-              <PhoneIcon className="h-4 w-4" />
-              Call Now
-            </ButtonLink>
-          </div>
         </div>
       </Container>
     </section>
