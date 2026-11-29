@@ -67,11 +67,12 @@ export function ProductCard({ product }: { product: Product }) {
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-10 items-center justify-center gap-1.5 rounded-sm border border-brand/30 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white"
-            aria-label={`Get the price of ${product.name} on WhatsApp`}
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span>
               Get Price<span className="hidden sm:inline">&nbsp;on WhatsApp</span>
+              {/* Name = visible text + product (screen readers); no aria-label so they always match */}
+              <span className="sr-only">: {product.name}</span>
             </span>
           </a>
         </div>
