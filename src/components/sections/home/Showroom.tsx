@@ -37,7 +37,7 @@ export function Showroom() {
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                   <span
                     aria-hidden
-                    className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-brand/5 text-brand-accent-dark"
+                    className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full border border-line text-brand-accent-dark"
                   >
                     <Icon className="h-5 w-5" />
                   </span>

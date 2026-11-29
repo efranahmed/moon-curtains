@@ -17,7 +17,8 @@ export function SectionHeading({ id, eyebrow, title, text, align = "center" }: P
       <h2 id={id} className="mt-2 font-serif text-3xl leading-tight text-brand sm:text-4xl">
         {title}
       </h2>
-      {text && <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">{text}</p>}
+      <span aria-hidden className={`mt-4 block h-px w-12 bg-brand-accent ${align === "center" ? "mx-auto" : ""}`} />
+      {text && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{text}</p>}
     </div>
   );
 }

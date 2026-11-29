@@ -101,12 +101,10 @@ export default function AboutPage() {
       <section aria-labelledby="values-heading" className="bg-white py-12 sm:py-16">
         <Container>
           <SectionHeading id="values-heading" eyebrow="What We Believe" title="Why Dubai Homes Choose Us" />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {values.map(({ Icon, title, text }) => (
-              <li key={title} className="rounded-2xl border border-line bg-surface p-6">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-brand-accent">
-                  <Icon className="h-6 w-6" />
-                </span>
+              <li key={title} className="bg-white p-6 sm:p-8">
+                <Icon className="h-7 w-7 text-brand-accent-dark" />
                 <h3 className="mt-4 font-serif text-xl text-brand">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
               </li>
