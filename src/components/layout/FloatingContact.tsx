@@ -4,7 +4,9 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 // Stacked floating buttons (bottom-right, every page, mobile + desktop):
 // WhatsApp on top, Call below. Desktop shows a label tooltip on hover/focus.
-const bubble = "flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105";
+// Thin white ring around each button so it stands out on both dark and light sections.
+const bubble =
+  "flex h-14 w-14 items-center justify-center rounded-full border-2 border-white text-white shadow-lg transition-transform hover:scale-105";
 const tip =
   "pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-sm bg-white px-3 py-1.5 text-sm font-medium text-ink opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 lg:block";
 
