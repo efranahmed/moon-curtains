@@ -27,7 +27,7 @@ export function Hero() {
       <BillboardSlider slides={slides} />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20 lg:bg-gradient-to-r lg:from-brand-dark/90 lg:via-brand-dark/55 lg:to-transparent" />
 
-      <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pb-36 pt-24 sm:pb-14 text-white sm:min-h-[640px] lg:justify-center lg:pb-20">
+      <Container className="flex min-h-[70svh] flex-col justify-end pb-12 pt-20 text-white sm:min-h-[520px] sm:pb-14 lg:justify-center lg:pb-20">
         <div className="max-w-xl">
           <p className="inline-block border border-brand-accent/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-accent-light">
             {offer ? offer.title : "Dubai Curtain Showroom"}
