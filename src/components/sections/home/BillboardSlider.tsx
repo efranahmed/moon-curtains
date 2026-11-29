@@ -7,6 +7,7 @@ export type BillboardSlide = { src: string; alt: string; width: number; height: 
 
 const FACES = 3; // triangular prism, like a tri-vision billboard
 const STRIPS = 12;
+const FIRST_TURN_MS = 1200; // first turn right after arrival
 const STEP_MS = 5000;
 const TURN_MS = 1100;
 const STAGGER_MS = 60;
@@ -15,7 +16,7 @@ const OVERLAP_PX = 1; // each face is drawn 1px wider on both sides so no gap sh
 /**
  * "Tri-vision billboard" hero background.
  * - Idle: one complete, normal photo (no strips, so no seam lines ever).
- * - Every 5 s: the photo becomes 12 vertical strips; each strip is a 3D triangular prism that
+ * - ~1 s after arrival (photos preloaded), then every 5 s: the photo becomes 12 vertical strips; each strip is a 3D triangular prism that
  *   turns 120° (left→right stagger) to reveal the next photo, then the full photo takes over again.
  *   Strips start and end on exactly the same image as the full photo, so the swap is invisible.
  * - All slides are optimised next/images; the first is priority (LCP). Runs on every device (owner decision).
@@ -25,6 +26,9 @@ export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [turn, setTurn] = useState(0); // total 120° steps so far
   const [turning, setTurning] = useState(false);
+  const [shown, setShown] = useState(0); // full photo on screen (stays under the strips while they turn)
+  const [ready, setReady] = useState(false); // strip photos downloaded + decoded
+  const turnRef = useRef(0);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -36,22 +40,47 @@ export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
     return () => ro.disconnect();
   }, []);
 
-  // Every 5 s: show strips, turn them, then hand back to the full photo.
+  // The strips paint the original files as CSS backgrounds (not the next/image copies), so load
+  // them first. Otherwise the first turn shows empty strips and the photo seems to jump.
   useEffect(() => {
-    if (slides.length < 2 || !size) return;
-    let doneTimer = 0;
-    let startTimer = 0;
-    const id = window.setInterval(() => {
-      setTurning(true); // strips appear showing the current photo (identical to the full image)
-      startTimer = window.setTimeout(() => setTurn((t) => t + 1), 50); // next frame: start rotating
-      doneTimer = window.setTimeout(() => setTurning(false), 50 + TURN_MS + STAGGER_MS * STRIPS + 150);
-    }, STEP_MS);
+    let alive = true;
+    const loads = slides.map((s) => {
+      const img = new window.Image();
+      img.src = s.src;
+      return img.decode().catch(() => undefined);
+    });
+    Promise.all(loads).then(() => alive && setReady(true));
     return () => {
+      alive = false;
+    };
+  }, [slides]);
+
+  // First turn soon after the visitor arrives (always from photo 1), then every 5 s.
+  const canRun = ready && size !== null && slides.length > 1;
+  useEffect(() => {
+    if (!canRun) return;
+    let startTimer = 0;
+    let doneTimer = 0;
+    let id = 0;
+    const runTurn = () => {
+      setTurning(true); // strips appear showing the current photo (identical to the full image)
+      startTimer = window.setTimeout(() => setTurn(++turnRef.current), 50); // next frame: rotate
+      doneTimer = window.setTimeout(() => {
+        setShown(turnRef.current % slides.length);
+        setTurning(false);
+      }, 50 + TURN_MS + STAGGER_MS * STRIPS + 150);
+    };
+    const first = window.setTimeout(() => {
+      runTurn();
+      id = window.setInterval(runTurn, STEP_MS);
+    }, FIRST_TURN_MS);
+    return () => {
+      window.clearTimeout(first);
       window.clearInterval(id);
       window.clearTimeout(startTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [slides.length, size]);
+  }, [canRun, slides.length]);
 
   const n = slides.length;
   const mod = (a: number, m: number) => ((a % m) + m) % m;
@@ -83,8 +112,8 @@ export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
   return (
     <>
       <div ref={boxRef} aria-hidden className="absolute inset-0 -z-20">
-        {/* Full photos (idle state). Only the active one is visible; no transition, so the
-            hand-over from the strips is instant and seamless. */}
+        {/* Full photos. Only one is visible; it stays under the strips during a turn and
+            switches (no transition) once they finish, so the hand-over is seamless. */}
         {slides.map((s, i) => (
           <Image
             key={s.src}
@@ -93,7 +122,7 @@ export function BillboardSlider({ slides }: { slides: BillboardSlide[] }) {
             fill
             priority={i === 0}
             sizes="100vw"
-            className={`object-cover ${i === activeIndex && !turning ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover ${i === shown ? "opacity-100" : "opacity-0"}`}
           />
         ))}
 
