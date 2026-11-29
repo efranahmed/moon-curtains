@@ -1,9 +1,6 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
-import { whatsappLink } from "@/lib/whatsapp";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { ChevronRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 // The banner already contains the logo + slogan, so it is shown uncropped at its
 // natural ratio (1600x595) and the text card overlaps its bottom edge (the water).
@@ -46,17 +43,7 @@ export function Hero() {
             and professional installation.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="primary" external>
-              <WhatsAppIcon className="h-5 w-5" />
-              Book a Free Measurement
-            </ButtonLink>
-            <ButtonLink href="/collections" variant="outline">
-              Browse Designs
-              <ChevronRightIcon className="h-5 w-5" />
-            </ButtonLink>
-          </div>
-
+          {/* No buttons here (owner request): the mobile bottom bar / header carry WhatsApp. */}
           <p className="mt-5 text-sm text-muted">Quick replies on WhatsApp · Visit our showroom in Dubai</p>
         </div>
       </Container>
