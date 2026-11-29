@@ -1,8 +1,8 @@
 import { siteConfig } from "@/config/site";
-import { phoneLink, whatsappLink } from "@/lib/whatsapp";
+import { phoneLink } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { ClockIcon, MapPinIcon, PhoneIcon, StoreIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ClockIcon, MapPinIcon, PhoneIcon, StoreIcon } from "@/components/ui/Icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 // "Visit our showroom": address, hours, directions + an embedded Google Map.
@@ -56,14 +56,11 @@ export function Showroom() {
             ))}
           </dl>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          {/* One action per section: this one is about visiting the showroom. */}
+          <div className="mt-7">
             <ButtonLink href={contact.directionsUrl} variant="primary" external>
               <MapPinIcon className="h-5 w-5" />
               Get Directions
-            </ButtonLink>
-            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="whatsapp" external>
-              <WhatsAppIcon className="h-5 w-5" />
-              Book a Free Measurement
             </ButtonLink>
           </div>
         </div>

@@ -1,6 +1,3 @@
-import { siteConfig } from "@/config/site";
-import { whatsappLink } from "@/lib/whatsapp";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { CurtainIcon, RulerIcon, ToolsIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
@@ -47,12 +44,6 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <div className="mt-12 text-center">
-          <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="whatsapp" external>
-            <WhatsAppIcon className="h-5 w-5" />
-            Start with Step 2: Chat Now
-          </ButtonLink>
-        </div>
       </Container>
     </section>
   );

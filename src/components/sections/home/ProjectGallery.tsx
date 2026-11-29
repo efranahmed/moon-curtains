@@ -1,13 +1,12 @@
-import { siteConfig } from "@/config/site";
-import { featuredGallery } from "@/data/gallery";
-import { whatsappLink } from "@/lib/whatsapp";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import Link from "next/link";
+import { featuredGallery, gallery } from "@/data/gallery";
 import { Container } from "@/components/ui/Container";
-import { ChevronRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ChevronRightIcon } from "@/components/ui/Icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectGalleryGrid } from "./ProjectGalleryGrid";
 
 // "Our Work": real installs in a zoomable mosaic (grid + lightbox live in ProjectGalleryGrid).
+// The last tile links to the full gallery (navigation, not another booking CTA).
 export function ProjectGallery() {
   return (
     <section aria-labelledby="gallery-heading" className="py-12 sm:py-16">
@@ -20,28 +19,20 @@ export function ProjectGallery() {
         />
 
         <ProjectGalleryGrid items={featuredGallery}>
-          {/* CTA tile fills the last slot */}
-          <li className="col-span-2 flex flex-col items-center justify-center rounded-2xl bg-brand p-6 text-center text-white lg:order-6">
-            <p className="font-serif text-xl sm:text-2xl">Want this look at home?</p>
-            <p className="mt-1 text-sm text-white/70">We measure for free, anywhere in Dubai.</p>
-            <ButtonLink
-              href={whatsappLink(siteConfig.defaultWhatsAppMessage)}
-              variant="whatsapp"
-              external
-              className="mt-4 min-h-11 px-5 py-2.5 text-sm"
+          <li className="col-span-2 lg:order-6">
+            <Link
+              href="/gallery"
+              className="group flex h-full flex-col items-center justify-center rounded-2xl border border-brand/15 bg-white p-6 text-center transition-colors hover:border-brand"
             >
-              <WhatsAppIcon className="h-5 w-5" />
-              Book a Free Measurement
-            </ButtonLink>
+              <span className="font-serif text-3xl text-brand">{gallery.length}+</span>
+              <span className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted">Projects in our gallery</span>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-brand-accent-dark">
+                See all projects
+                <ChevronRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
           </li>
         </ProjectGalleryGrid>
-
-        <div className="mt-8 text-center">
-          <ButtonLink href="/gallery" variant="outline">
-            View Full Gallery
-            <ChevronRightIcon className="h-5 w-5" />
-          </ButtonLink>
-        </div>
       </Container>
     </section>
   );

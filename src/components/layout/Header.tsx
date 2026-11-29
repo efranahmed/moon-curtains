@@ -51,19 +51,9 @@ export function Header() {
               className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-dark sm:flex"
             >
               <WhatsAppIcon className="h-5 w-5" />
-              Book Free Measurement
+              WhatsApp Us
             </a>
-
-            {/* Icon-only WhatsApp on very small screens */}
-            <a
-              href={whatsappLink(siteConfig.defaultWhatsAppMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with us on WhatsApp"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-whatsapp text-white sm:hidden"
-            >
-              <WhatsAppIcon className="h-6 w-6" />
-            </a>
+            {/* Mobile: no WhatsApp in the header; the fixed bottom bar (MobileCTABar) already has it. */}
 
             <MobileMenu />
           </div>
