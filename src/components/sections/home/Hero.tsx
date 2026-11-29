@@ -2,15 +2,15 @@ import { preload } from "react-dom";
 import { siteConfig } from "@/config/site";
 import { HeroVideo } from "./HeroVideo";
 
-// Video hero (portrait 4:5 clip of curtains opening, ~0.6 MB).
+// Video hero (portrait 4:5 clip, ~0.6 MB). Starts as the curtains begin to open (no static intro).
 // Mobile: video fills the first screen, heading overlaid at the bottom.
 // Desktop: split layout, heading left, framed video right (the clip is portrait and
 // low-res, so it is never stretched full-width where it would look blurry).
 // TODO: a higher-resolution original (not sent via WhatsApp) would look sharper.
 const video = {
-  webm: "/videos/red-wave-curtains-opening-dubai.webm",
-  mp4: "/videos/red-wave-curtains-opening-dubai.mp4",
-  poster: "/images/hero/red-wave-curtains-poster.webp",
+  webm: "/videos/red-wave-curtains-opening-dubai-v2.webm",
+  mp4: "/videos/red-wave-curtains-opening-dubai-v2.mp4",
+  poster: "/images/hero/red-wave-curtains-poster-v2.webp",
   label: "Red wave curtains opening in a bright Dubai home, installed by Moon Curtains",
 };
 
