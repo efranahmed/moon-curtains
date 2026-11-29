@@ -22,7 +22,7 @@ Read this file fully before every task. It is the single source of truth for how
 ```
 src/
   app/                   # ROUTES (pages) + backend API routes
-    layout.tsx           # root layout: Header, Footer, WhatsApp float, mobile CTA bar
+    layout.tsx           # root layout: Header, Footer, floating WhatsApp + Call
     page.tsx             # Home
     collections/         # /collections and /collections/[category]
     products/[slug]/     # product detail
@@ -30,13 +30,14 @@ src/
     lp/[campaign]/       # ad landing pages (one per boost campaign)
     api/                 # BACKEND: route handlers (e.g. api/enquiry/route.ts)
   components/
-    layout/              # Header, Footer, MobileMenu, WhatsAppFloat, MobileCTABar
+    layout/              # Header (Curtains/Blinds dropdowns), Footer, MobileMenu, FloatingContact (WhatsApp + Call)
     sections/home/       # one file per Home section (Hero, TrustBar, ...)
     product/             # ProductCard, ProductGallery, ProductFilters, ...
     ui/                  # small reusable primitives (Button, Container, SectionHeading, ...)
     common/              # shared non-UI helpers (PagePlaceholder, ...)
     seo/                 # JSON-LD structured data components
-  config/site.ts         # business info: phone, WhatsApp, address, hours, socials, nav
+  config/site.ts         # business info: phone, WhatsApp, address, hours, socials
+  config/navigation.ts   # main menu (Home, About, Curtains ▾, Blinds ▾, Contact)
   data/                  # temporary sample data (replaced by Sanity in Step 6)
   lib/                   # pure helpers: whatsapp.ts, seo.ts, analytics.ts, utils.ts
   hooks/                 # React hooks

@@ -45,3 +45,9 @@ body {
   background: var(--color-surface);
   color: var(--color-ink);
 }
+
+/* Infinite horizontal scroll for the "Trusted by" photo strip (content is duplicated once). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

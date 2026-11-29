@@ -15,6 +15,10 @@ Search the code for `TODO` to find each place.
 - [ ] **Privacy policy review**: `/privacy` is a good-faith template mentioning UAE data protection law. Have a UAE legal advisor review it before launch.
 - [ ] **Ad campaigns**: 3 example landing pages in `src/data/campaigns.ts` (/lp/blackout-curtains, /lp/majlis-curtains, /lp/free-measurement). Replace with the real campaigns and use these URLs in the TikTok/Instagram/Facebook ads.
 - [ ] **Tracking IDs**: Meta Pixel ID, TikTok Pixel ID, GA4 Measurement ID → `.env.local` + Vercel env vars (see README "Tracking").
+- [ ] **Hero badges / concrete promises**: warranty length (years) and typical installation time (days) to replace "Free Home Measurement" / "Professional Installation" badges in `Hero.tsx`.
+- [ ] **Headline numbers**: real "homes done" and "years of experience" in `src/data/stats.ts` (dummy 500+ / 10+ are dev/demo-only).
+- [ ] **New category photos + products**: Eyelet, Easy Wave, Motorized, Roller, Venetian, Zebra, Roman, Wooden use stand-in photos and have no products (`src/data/categories.ts`). Confirm which the shop sells; remove the rest from `src/config/navigation.ts`.
+- [ ] **Accessories range**: confirm tracks, rods, tiebacks, motors, linings (`Accessories.tsx`).
 - [ ] **Phone for calls**: assumed the same as WhatsApp (+971 50 402 6448). Confirm.
 
 ## Nice to have (can be added after launch)
@@ -26,7 +30,7 @@ Search the code for `TODO` to find each place.
 - [ ] **Gallery captions**: Dubai area for each project photo (`src/data/gallery.ts`).
 - [ ] **Bedroom photo**: the Shop by Room bedroom card uses a stand-in (`src/data/rooms.ts`).
 - [ ] **Before/After photo pairs**: for a before/after slider.
-- [ ] **Hero video in higher quality**: the current hero clip came via WhatsApp (480×592, compressed). Ask for the ORIGINAL phone video (Google Drive / USB / "send as document" in WhatsApp) and re-export it the same way (trim, grade, ~1–2 MB). Also consider a landscape clip for desktop.
+- [ ] **Hero video** (optional, later): removed for now in favour of the photo slider. If wanted again, use the ORIGINAL phone video (not via WhatsApp).
 - [ ] **Reels**: TikTok/Instagram video links for a Reels section.
 - [ ] **Photos 3 & 4**: left out because they look like stock or 3D renders. Add them only if they are the owner's own products.
 

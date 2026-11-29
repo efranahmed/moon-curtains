@@ -1,13 +1,12 @@
-import { BestSellers } from "@/components/sections/home/BestSellers";
-import { CategoryGrid } from "@/components/sections/home/CategoryGrid";
-import { FinalCTA } from "@/components/sections/home/FinalCTA";
+import { AboutIntro } from "@/components/sections/home/AboutIntro";
+import { Accessories } from "@/components/sections/home/Accessories";
 import { Hero } from "@/components/sections/home/Hero";
 import { HowItWorks } from "@/components/sections/home/HowItWorks";
-import { OfferBanner } from "@/components/sections/home/OfferBanner";
-import { ProjectGallery } from "@/components/sections/home/ProjectGallery";
-import { ShopByRoom } from "@/components/sections/home/ShopByRoom";
-import { Showroom } from "@/components/sections/home/Showroom";
+import { MeasureCTA } from "@/components/sections/home/MeasureCTA";
+import { Services } from "@/components/sections/home/Services";
 import { Testimonials } from "@/components/sections/home/Testimonials";
+import { TrustedStrip } from "@/components/sections/home/TrustedStrip";
+import { WhyChooseUs } from "@/components/sections/home/WhyChooseUs";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,21 +17,22 @@ export const metadata = pageMetadata({
   absolute: true,
 });
 
-// Home page: composed of one section per file from src/components/sections/home/.
-// OfferBanner and Testimonials render nothing in production until real content is added.
+// Home page section order (lead-generation landing structure):
+// Hero → About → Why Choose Us → Services → Free Measurement → How It Works →
+// Trusted by (projects) → Happy Customers → Accessories.
+// Testimonials (+ numbers) render only real content in production.
 export default function HomePage() {
   return (
     <main>
       <Hero />
-      <CategoryGrid />
-      <OfferBanner />
-      <BestSellers />
-      <ShopByRoom />
-      <HowItWorks />
-      <ProjectGallery />
+      <AboutIntro />
+      <WhyChooseUs />
+      <Services />
+      <MeasureCTA />
+      <HowItWorks tone="light" />
+      <TrustedStrip />
       <Testimonials />
-      <Showroom />
-      <FinalCTA />
+      <Accessories />
     </main>
   );
 }

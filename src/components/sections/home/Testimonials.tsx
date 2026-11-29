@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { visibleStats } from "@/data/stats";
 import { visibleTestimonials } from "@/data/testimonials";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -10,6 +11,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 // No Review/AggregateRating JSON-LD until reviews are real (Google policy).
 export function Testimonials() {
   const reviews = visibleTestimonials();
+  const stats = visibleStats();
   if (reviews.length === 0) return null;
 
   const reviewsUrl: string = siteConfig.googleReviewsUrl;
@@ -20,9 +22,20 @@ export function Testimonials() {
         <SectionHeading
           id="reviews-heading"
           eyebrow="Customer Reviews"
-          title="Loved by Homes Across Dubai"
+          title="Happy Customers Across Dubai"
           text="What our customers say after their curtains go up."
         />
+        {stats.length > 0 && (
+          <dl className="mx-auto mt-8 flex max-w-md justify-center gap-12 text-center">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-serif text-4xl text-brand">{s.value}</dd>
+                <dd className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-muted">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </Container>
 
       <div className="mx-auto mt-8 max-w-7xl lg:px-8">
