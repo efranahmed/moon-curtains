@@ -24,12 +24,12 @@ export function ProductCard({ product }: { product: Product }) {
         />
         <span className="absolute left-2 top-2 flex flex-wrap gap-1.5">
           {product.isNew && (
-            <span className="rounded-full bg-brand-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-dark">
+            <span className="rounded-sm bg-brand-accent px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-dark">
               New
             </span>
           )}
           {product.blackoutPercent !== undefined && (
-            <span className="rounded-full bg-brand/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+            <span className="rounded-sm bg-brand/85 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
               {product.blackoutPercent === 100 ? "Blackout" : `${product.blackoutPercent}% dim-out`}
             </span>
           )}

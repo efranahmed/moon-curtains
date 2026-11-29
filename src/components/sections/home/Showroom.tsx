@@ -77,7 +77,7 @@ export function Showroom() {
             href={contact.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand shadow-md hover:bg-surface"
+            className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-sm bg-white px-4 py-2 text-sm font-semibold text-brand shadow-md hover:bg-surface"
           >
             <StoreIcon className="h-4 w-4 text-brand-accent-dark" />
             Open in Google Maps

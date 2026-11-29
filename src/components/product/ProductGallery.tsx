@@ -35,7 +35,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
         </HoverZoom>
         {/* Accessible name = this + image alt + visible hint (no aria-label, so they always match) */}
         <span className="sr-only">Open photo full screen: </span>
-        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-brand shadow">
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-sm bg-white/90 px-3 py-1.5 text-xs font-semibold text-brand shadow">
           <ZoomInIcon className="h-4 w-4" />
           <span className="sm:hidden">Tap to zoom</span>
           <span className="hidden sm:inline">Hover to magnify · click to enlarge</span>

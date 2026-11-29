@@ -19,6 +19,12 @@
   --color-line: #e6e0d4;
   --color-whatsapp: #15803d; /* darker WhatsApp green: white text 5:1 (WCAG AA). Brand #25d366 is only 2:1 */
   --color-whatsapp-dark: #116632;
+
+  /* Premium look: tight corners everywhere (cards, photos, inputs).
+     rounded-full stays for true circles (swatches, avatars, icons). */
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.25rem;
+  --radius-3xl: 0.375rem;
 }
 
 /* Fonts come from next/font (see src/app/layout.tsx) as CSS variables. */

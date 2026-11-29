@@ -36,7 +36,7 @@ export default function FaqPage() {
               <li key={g.id} className="shrink-0">
                 <a
                   href={`#${g.id}`}
-                  className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-brand hover:border-brand"
+                  className="inline-block rounded-sm border border-line bg-white px-4 py-2 text-sm font-medium text-brand hover:border-brand"
                 >
                   {g.title}
                 </a>

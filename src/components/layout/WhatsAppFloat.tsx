@@ -12,7 +12,7 @@ export function WhatsAppFloat() {
       aria-label="Chat with us on WhatsApp"
       className="group fixed bottom-6 right-6 z-40 hidden items-center gap-3 lg:flex"
     >
-      <span className="rounded-full bg-white px-4 py-2 text-sm font-medium text-ink opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+      <span className="rounded-sm bg-white px-4 py-2 text-sm font-medium text-ink opacity-0 shadow-md transition-opacity group-hover:opacity-100">
         Need help? Chat with us
       </span>
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition-transform group-hover:scale-105">

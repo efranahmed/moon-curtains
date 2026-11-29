@@ -19,7 +19,7 @@ export function OfferBanner() {
             className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border-[18px] border-white/15"
           />
           <div className="relative">
-            <span className="inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent-light">
+            <span className="inline-block rounded-sm bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent-light">
               {offer.badge}
             </span>
             <h2 id="offer-heading" className="mt-3 font-serif text-2xl leading-tight text-brand-dark sm:text-3xl">

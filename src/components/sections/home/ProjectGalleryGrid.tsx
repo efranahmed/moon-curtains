@@ -44,7 +44,7 @@ export function ProjectGalleryGrid({ items, children }: { items: GalleryItem[]; 
                   />
                 </HoverZoom>
               </button>
-              <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-brand-dark/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:bottom-3 sm:left-3 sm:text-xs">
+              <span className="pointer-events-none absolute bottom-2 left-2 rounded-sm bg-brand-dark/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:bottom-3 sm:left-3 sm:text-xs">
                 {item.caption}
               </span>
               <span

@@ -34,7 +34,7 @@ export function MasonryGallery({ items }: { items: GalleryItem[] }) {
                 />
               </HoverZoom>
             </button>
-            <span className="pointer-events-none absolute bottom-2 left-2 max-w-[85%] truncate rounded-full bg-brand-dark/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:text-xs">
+            <span className="pointer-events-none absolute bottom-2 left-2 max-w-[85%] truncate rounded-sm bg-brand-dark/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:text-xs">
               {item.caption}
             </span>
             <span

@@ -90,7 +90,7 @@ export default async function CategoryPage({ params }: Props) {
               <li key={c.slug}>
                 <Link
                   href={`/collections/${c.slug}`}
-                  className="inline-block rounded-full border border-line px-4 py-2 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white"
+                  className="inline-block rounded-sm border border-line px-4 py-2 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white"
                 >
                   {c.name}
                 </Link>
