@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategory } from "@/data/categories";
 import { getProduct, products, relatedProducts } from "@/data/products";
-import { formatPrice } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   return pageMetadata({
     title: `${product.name} in Dubai`,
-    description: `${product.description} ${formatPrice(product)}. Free measurement & installation in Dubai.`.slice(0, 160),
+    description: `${product.description} Free measurement in Dubai. Get a quote on WhatsApp.`.slice(0, 160),
     path: `/products/${product.slug}`,
   });
 }

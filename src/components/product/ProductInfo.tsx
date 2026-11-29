@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { roomLabels } from "@/data/rooms";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, isPriceVisible } from "@/lib/format";
 import { siteUrl } from "@/lib/seo";
-import { phoneLink, productEnquiryLink } from "@/lib/whatsapp";
+import { phoneLink, productQuoteLink } from "@/lib/whatsapp";
 import type { Category, Product } from "@/types";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhoneIcon, RulerIcon, ToolsIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -16,7 +16,7 @@ function lightControl(p: Product): string {
 
 // Right column of the product page: name, price, colors, specs and the order CTAs.
 export function ProductInfo({ product, category }: { product: Product; category?: Category }) {
-  const orderLink = productEnquiryLink({
+  const orderLink = productQuoteLink({
     name: product.name,
     code: product.code,
     url: `${siteUrl}/products/${product.slug}`,
@@ -42,7 +42,11 @@ export function ProductInfo({ product, category }: { product: Product; category?
       <h1 className="mt-2 font-serif text-3xl leading-tight text-brand sm:text-4xl">{product.name}</h1>
 
       <p className="mt-3 text-xl font-semibold text-brand">{formatPrice(product)}</p>
-      <p className="mt-1 text-sm text-muted">Final price depends on your window size, after a free measurement.</p>
+      <p className="mt-1 text-sm text-muted">
+        {isPriceVisible(product)
+          ? "Final price depends on your window size, after a free measurement."
+          : "Prices depend on your window size and fabric. Message us on WhatsApp for a quick quote."}
+      </p>
 
       <p className="mt-5 leading-relaxed text-ink">{product.description}</p>
 
@@ -63,7 +67,7 @@ export function ProductInfo({ product, category }: { product: Product; category?
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href={orderLink} variant="primary" external className="flex-1">
           <WhatsAppIcon className="h-5 w-5" />
-          Order on WhatsApp
+          Get a Quote on WhatsApp
         </ButtonLink>
         <ButtonLink href={phoneLink()} variant="outline">
           <PhoneIcon className="h-5 w-5" />

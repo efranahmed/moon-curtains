@@ -17,7 +17,7 @@ export function BestSellers() {
           id="bestsellers-heading"
           eyebrow="Best Sellers"
           title="Our Most Loved Designs"
-          text="Popular choices for Dubai homes. Tap a design for photos, colours and prices."
+          text="Popular choices for Dubai homes. Tap a design for photos and colours, then ask us for a quote."
         />
         <div className="mt-8">
           <ProductGrid products={items} />

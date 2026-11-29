@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/format";
-import { productEnquiryLink } from "@/lib/whatsapp";
+import { productQuoteLink } from "@/lib/whatsapp";
 import { siteUrl } from "@/lib/seo";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
@@ -58,20 +58,20 @@ export function ProductCard({ product }: { product: Product }) {
           ))}
         </ul>
 
-        <p className="mt-2 text-sm font-semibold text-brand-accent-dark">{formatPrice(product)}</p>
+        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-accent-dark">{formatPrice(product)}</p>
 
         {/* mt-auto pushes the button to the card bottom so buttons line up across a row */}
         <div className="mt-auto pt-3">
           <a
-            href={productEnquiryLink({ name: product.name, code: product.code, url: `${siteUrl}${href}` })}
+            href={productQuoteLink({ name: product.name, code: product.code, url: `${siteUrl}${href}` })}
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-10 items-center justify-center gap-1.5 rounded-sm border border-brand/30 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white"
-            aria-label={`Ask about ${product.name} on WhatsApp`}
+            aria-label={`Get the price of ${product.name} on WhatsApp`}
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span>
-              <span className="hidden sm:inline">Ask on </span>WhatsApp
+              Get Price<span className="hidden sm:inline">&nbsp;on WhatsApp</span>
             </span>
           </a>
         </div>

@@ -32,8 +32,8 @@ const values = [
   },
   {
     Icon: CurtainIcon,
-    title: "Clear, honest pricing",
-    text: "Starting prices on every design and a final quote after a free measurement. No surprises.",
+    title: "Honest, tailored quotes",
+    text: "Every quote is based on your exact windows after a free measurement. No hidden costs.",
   },
   {
     Icon: StoreIcon,
@@ -83,7 +83,7 @@ export default function AboutPage() {
                 classic swags and grand drapes for villas and majlis, each project is made to measure.
               </p>
               <p>
-                We keep things simple: a free home measurement, clear prices, quick replies on WhatsApp and a neat,
+                We keep things simple: a free home measurement, honest quotes, quick replies on WhatsApp and a neat,
                 professional installation.
               </p>
             </div>

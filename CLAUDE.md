@@ -7,7 +7,7 @@ Read this file fully before every task. It is the single source of truth for how
 - **Business:** Moon Curtains, a curtain/blinds shop in **Dubai, UAE**.
 - **Goal:** a fast, beautiful, **mobile-first catalog** that turns paid traffic from TikTok, Instagram and Facebook into **WhatsApp chats, calls and shop visits**.
 - **No e-commerce.** No cart, checkout, payments or user accounts. Every product leads to WhatsApp, call or a visit.
-- **Pricing:** show "From AED XX / m" plus "Final price after free measurement". A per-product `showPrice: false` shows "Ask for price" instead.
+- **Pricing:** prices are **NOT shown** (owner decision). Products show "Price on request" and a "Get Price" / "Get a Quote on WhatsApp" button (`productQuoteLink`). One switch, `siteConfig.showPrices`, turns the stored "From AED XX / m" prices back on; never hard-code prices in copy, FAQ or structured data.
 - **Language:** English only (LTR). Currency: AED.
 - **Owner:** a final-year CSE student who reads code. Explain non-obvious decisions briefly. Reply in the language the user writes in (often Bengali).
 

@@ -9,6 +9,9 @@ export const siteConfig = {
     "Made-to-measure curtains & blinds in Dubai: wave, blackout, sheer and majlis curtains. Free home measurement & installation. Visit us at Dragon Mart 1.",
   url: "https://mooncurtains.ae", // TODO: real domain
   announcement: "Free home measurement & installation across Dubai", // TODO: confirm offer
+  // Prices are hidden site-wide ("Price on request" + WhatsApp quote). Set to true to show
+  // the "From AED XX / m" starting prices stored in src/data/products.ts again.
+  showPrices: false as boolean,
   defaultWhatsAppMessage: "Hi Moon Curtains, I'd like to book a free measurement for my curtains.",
   contact: {
     whatsapp: "971504026448", // digits only, with country code, no + or spaces

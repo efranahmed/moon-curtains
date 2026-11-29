@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { isPriceVisible } from "@/lib/format";
 import { siteUrl } from "@/lib/seo";
 import type { Category, Product } from "@/types";
 
@@ -6,7 +7,7 @@ import type { Category, Product } from "@/types";
 // (structured data must match visible content). No reviews/ratings until they are real.
 export function ProductJsonLd({ product, category }: { product: Product; category?: Category }) {
   const url = `${siteUrl}/products/${product.slug}`;
-  const hasPrice = product.showPrice && product.startingPrice !== undefined;
+  const hasPrice = isPriceVisible(product);
 
   const data = {
     "@context": "https://schema.org",

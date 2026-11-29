@@ -16,7 +16,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How much do curtains cost in Dubai?",
-        a: "Our curtains start from around AED 35 per metre for sheers and AED 65–120 per metre for blackout, velvet and classic fabrics. The final price depends on your window size, fabric, lining and the type of track or rod, so we give you an exact quote after a free measurement.",
+        a: "Every curtain is made to measure, so the price depends on your window size, the fabric, the lining and the type of track or rod. Send us your window photos or the product code on WhatsApp for a quick estimate, and we confirm the exact quote after a free home measurement.",
       },
       {
         q: "Is the home measurement really free?",
