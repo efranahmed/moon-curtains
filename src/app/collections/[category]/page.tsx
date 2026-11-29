@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -62,9 +63,31 @@ export default async function CategoryPage({ params }: Props) {
       <section aria-label={`${category.name} designs`} className="py-8 sm:py-12">
         <Container>
           {/* Fallback = full category grid rendered on the server (crawlable by Google) */}
-          <Suspense fallback={<ProductGrid products={items} />}>
-            <FilterableProducts products={items} />
-          </Suspense>
+          {items.length > 0 ? (
+            <Suspense fallback={<ProductGrid products={items} />}>
+              <FilterableProducts products={items} />
+            </Suspense>
+          ) : (
+            // Category without products yet (TODO: add products): photo + "ask us" instead of "0 designs".
+            <div className="grid items-center gap-8 border border-line bg-white p-5 sm:p-8 lg:grid-cols-2">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-line">
+                <Image
+                  src={category.image}
+                  alt={`${category.name} made to measure in Dubai`}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <h2 className="font-serif text-2xl text-brand sm:text-3xl">{category.name} for Your Home</h2>
+                <p className="mt-3 leading-relaxed text-muted">
+                  {category.description} We have many fabrics, colours and mechanisms in our showroom. Send us a
+                  photo of your window and we&apos;ll share options and a quote.
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="mt-10 rounded-2xl bg-brand p-6 text-center text-white sm:p-8">
             <h2 className="font-serif text-2xl">Can&apos;t find your perfect {category.name.toLowerCase()}?</h2>

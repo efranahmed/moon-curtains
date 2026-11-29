@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { hasChildren, mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { buttonBase } from "@/components/ui/ButtonLink";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
@@ -67,23 +68,41 @@ export function MobileMenu() {
 
             <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-4">
               <ul className="divide-y divide-line">
-                <li>
-                  <Link href="/" className="flex items-center justify-between py-4 text-lg font-medium text-ink">
-                    Home <ChevronRightIcon className="h-5 w-5 text-muted" />
-                  </Link>
-                </li>
-                {siteConfig.nav.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={`flex items-center justify-between py-4 text-lg font-medium ${
-                        pathname.startsWith(item.href) ? "text-brand-accent-dark" : "text-ink"
-                      }`}
-                    >
-                      {item.label} <ChevronRightIcon className="h-5 w-5 text-muted" />
-                    </Link>
-                  </li>
-                ))}
+                {mainNav.map((item) =>
+                  hasChildren(item) ? (
+                    // Accordion submenu (Curtains / Blinds): native <details>, no extra JS.
+                    <li key={item.label}>
+                      <details className="group [&_summary::-webkit-details-marker]:hidden">
+                        <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-medium text-ink">
+                          {item.label}
+                          <ChevronRightIcon className="h-5 w-5 rotate-90 text-muted transition-transform group-open:-rotate-90" />
+                        </summary>
+                        <ul className="mb-3 border-l border-brand-accent/40 pl-4">
+                          {item.children.map((child) => (
+                            <li key={child.href}>
+                              <Link href={child.href} className="block py-2.5 text-[15px] text-ink hover:text-brand-accent-dark">
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  ) : (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={`flex items-center justify-between py-4 text-lg font-medium ${
+                          (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))
+                            ? "text-brand-accent-dark"
+                            : "text-ink"
+                        }`}
+                      >
+                        {item.label} <ChevronRightIcon className="h-5 w-5 text-muted" />
+                      </Link>
+                    </li>
+                  ),
+                )}
               </ul>
             </nav>
 
@@ -94,7 +113,7 @@ export function MobileMenu() {
                 rel="noopener noreferrer"
                 className={`${buttonBase} w-full bg-brand text-white`}
               >
-                <WhatsAppIcon className="h-5 w-5" /> Book a Free Measurement
+                <WhatsAppIcon className="h-5 w-5" /> Get A Quote
               </a>
               <a
                 href={phoneLink()}
