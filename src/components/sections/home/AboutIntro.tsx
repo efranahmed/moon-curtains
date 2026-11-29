@@ -2,13 +2,11 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { visibleStats } from "@/data/stats";
 import { CountUp } from "@/components/motion/CountUp";
-import { phoneLink, whatsappLink } from "@/lib/whatsapp";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-// Intro: photo with a "Free Home Measurement" badge, short story, checklist, numbers, two actions.
+// Intro: photo with a "Free Home Measurement" badge, short story, checklist, numbers.
+// (Quote + phone buttons removed on owner request; the Free Measurement section below has them.)
 const points = [
   "Free consultation and home measurement anywhere in Dubai",
   "Custom designs and fabrics for every window",
@@ -71,17 +69,6 @@ export function AboutIntro() {
               ))}
             </dl>
           )}
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={whatsappLink(siteConfig.defaultWhatsAppMessage)} variant="primary" external>
-              <WhatsAppIcon className="h-4 w-4" />
-              Get a Free Quote
-            </ButtonLink>
-            <ButtonLink href={phoneLink()} variant="outline">
-              <PhoneIcon className="h-4 w-4" />
-              {siteConfig.contact.phone}
-            </ButtonLink>
-          </div>
         </div>
       </Container>
     </section>
