@@ -26,6 +26,7 @@ Search the code for `TODO` to find each place.
 - [ ] **Gallery captions**: Dubai area for each project photo (`src/data/gallery.ts`).
 - [ ] **Bedroom photo**: the Shop by Room bedroom card uses a stand-in (`src/data/rooms.ts`).
 - [ ] **Before/After photo pairs**: for a before/after slider.
+- [ ] **Hero video in higher quality**: the current hero clip came via WhatsApp (480×592, compressed). Ask for the ORIGINAL phone video (Google Drive / USB / "send as document" in WhatsApp) and re-export it the same way (trim, grade, ~1–2 MB). Also consider a landscape clip for desktop.
 - [ ] **Reels**: TikTok/Instagram video links for a Reels section.
 - [ ] **Photos 3 & 4**: left out because they look like stock or 3D renders. Add them only if they are the owner's own products.
 

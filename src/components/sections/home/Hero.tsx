@@ -1,52 +1,52 @@
-import Image from "next/image";
+import { preload } from "react-dom";
 import { siteConfig } from "@/config/site";
-import { Container } from "@/components/ui/Container";
+import { HeroVideo } from "./HeroVideo";
 
-// The banner already contains the logo + slogan, so it is shown uncropped at its
-// natural ratio (1600x595) and the text card overlaps its bottom edge (the water).
-// TODO: when real room photos arrive, consider a full-bleed photo hero instead.
-const banner = {
-  src: "/images/hero/moon-curtains-banner.webp",
-  alt: "Moon Curtains logo over the Dubai skyline at sunset, framed by open curtains",
-  width: 1600,
-  height: 595,
+// Video hero (portrait 4:5 clip of curtains opening, ~0.6 MB).
+// Mobile: video fills the first screen, heading overlaid at the bottom.
+// Desktop: split layout, heading left, framed video right (the clip is portrait and
+// low-res, so it is never stretched full-width where it would look blurry).
+// TODO: a higher-resolution original (not sent via WhatsApp) would look sharper.
+const video = {
+  src: "/videos/red-wave-curtains-opening-dubai.mp4",
+  poster: "/images/hero/red-wave-curtains-poster.webp",
+  label: "Red wave curtains opening in a bright Dubai home, installed by Moon Curtains",
 };
 
 export function Hero() {
-  return (
-    <section aria-labelledby="hero-heading" className="relative">
-      <Image
-        src={banner.src}
-        alt={banner.alt}
-        width={banner.width}
-        height={banner.height}
-        priority
-        sizes="100vw"
-        className="h-auto w-full"
-      />
+  // The poster is the first thing painted (LCP): fetch it early.
+  preload(video.poster, { as: "image", fetchPriority: "high" });
 
-      <Container className="relative -mt-6 sm:-mt-12 lg:-mt-28">
-        <div className="mx-auto max-w-3xl rounded-2xl bg-white px-5 py-8 text-center shadow-[0_10px_40px_rgba(7,35,63,0.12)] sm:px-10 sm:py-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-accent-dark">
+  return (
+    <section aria-labelledby="hero-heading" className="relative bg-surface">
+      {/* Not <Container>: on mobile the video must run edge to edge (no side padding). */}
+      <div className="mx-auto w-full max-w-7xl lg:grid lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14 lg:px-8 lg:py-14">
+        {/* Video */}
+        <div className="relative lg:order-2">
+          <div className="relative aspect-[4/5] max-h-[78vh] w-full overflow-hidden lg:max-h-[80vh]">
+            <HeroVideo src={video.src} poster={video.poster} label={video.label} />
+            {/* Mobile: dark gradient so the overlaid heading stays readable */}
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/25 to-transparent lg:hidden" />
+          </div>
+          {/* Desktop: thin offset gold frame */}
+          <span aria-hidden className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full border border-brand-accent/60 lg:block" />
+        </div>
+
+        {/* Text: overlaid on the video on mobile, beside it on desktop */}
+        <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-8 text-white sm:px-8 lg:static lg:order-1 lg:p-0 lg:text-brand">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-accent-light lg:text-brand-accent-dark">
             Dubai Curtain Showroom
           </p>
-
-          <h1
-            id="hero-heading"
-            className="mt-3 font-serif text-[28px] leading-tight text-brand sm:text-4xl lg:text-5xl"
-          >
+          <h1 id="hero-heading" className="mt-3 font-serif text-[34px] leading-[1.1] sm:text-5xl lg:text-6xl">
             {siteConfig.tagline}
           </h1>
-
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Blackout, sheer and motorized curtains tailored to your windows, with free home measurement
-            and professional installation.
+          <span aria-hidden className="mt-5 block h-px w-12 bg-brand-accent" />
+          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-lg lg:text-muted">
+            Blackout, sheer and motorized curtains tailored to your windows, with free home measurement and
+            professional installation.
           </p>
-
-          {/* No buttons here (owner request): the mobile bottom bar / header carry WhatsApp. */}
-          <p className="mt-5 text-sm text-muted">Quick replies on WhatsApp · Visit our showroom in Dubai</p>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
