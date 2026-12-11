@@ -43,7 +43,13 @@ Tick the box when a step is committed.
 - [x] Ad landing pages /lp/[campaign] (3 example campaigns, Ref code in WhatsApp, noindex)
 
 ## Step 6: Sanity CMS
-- [ ] Schemas, embedded Studio at `/studio`, replace `src/data/` with GROQ queries, revalidation webhook
+- [x] 6a. Packages, Studio at `/studio` (outside the site layout), Product + Category schemas
+- [ ] 6b. Owner: CORS origins in Sanity + project ID/dataset env vars on Vercel
+- [ ] 6c. Import current products + categories into Sanity
+- [ ] 6d. Site reads products + categories from Sanity (GROQ), `src/data` as fallback
+- [ ] 6e. Gallery, reviews, offer and site-settings schemas
+- [ ] 6f. Revalidation webhook (Publish updates the site in seconds)
+- [ ] 6g. Invite the client as an editor
 
 ## Step 7: SEO + tracking + performance
 - [x] Metadata, OpenGraph, canonical, sitemap, robots, manifest, LocalBusiness schema (done early)

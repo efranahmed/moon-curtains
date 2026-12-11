@@ -22,12 +22,15 @@ Read this file fully before every task. It is the single source of truth for how
 ```
 src/
   app/                   # ROUTES (pages) + backend API routes
-    layout.tsx           # root layout: Header, Footer, floating WhatsApp + Call
-    page.tsx             # Home
-    collections/         # /collections and /collections/[category]
-    products/[slug]/     # product detail
-    custom/ gallery/ about/ contact/ faq/ privacy/
-    lp/[campaign]/       # ad landing pages (one per boost campaign)
+    layout.tsx           # root layout: <html>, fonts, site-wide metadata only
+    (site)/              # route group (not in the URL): every PUBLIC page
+      layout.tsx         # Header, Footer, floating WhatsApp + Call, tracking (SiteChrome)
+      page.tsx           # Home
+      collections/       # /collections and /collections/[category]
+      products/[slug]/   # product detail
+      custom/ gallery/ about/ contact/ faq/ privacy/
+      lp/[campaign]/     # ad landing pages (one per boost campaign)
+    studio/[[...tool]]/  # Sanity admin panel (no site header/footer/tracking)
     api/                 # BACKEND: route handlers (e.g. api/enquiry/route.ts)
   components/
     layout/              # Header (Curtains/Blinds dropdowns), Footer, MobileMenu, FloatingContact (WhatsApp + Call)
@@ -49,7 +52,7 @@ sanity/                  # Sanity schemas + client (Step 6)
 docs/ROADMAP.md          # step-by-step plan with checkboxes
 ```
 Rules for placing files:
-- A new page goes in `src/app/<route>/page.tsx`. Keep pages thin: they compose sections and components.
+- A new public page goes in `src/app/(site)/<route>/page.tsx`. Keep pages thin: they compose sections and components.
 - A Home section goes in `src/components/sections/home/<Name>.tsx`, one component per file.
 - Images go in `public/images/<area>/`, named in kebab-case (`blackout-velvet-grey-1.webp`). Prefer WebP, ≤ 300 KB.
 - Business info is always read from `siteConfig`. Never hard-code phone numbers, addresses or links.

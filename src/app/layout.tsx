@@ -3,13 +3,6 @@ import { Cinzel, Inter, Playfair_Display } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { isDemoMode } from "@/lib/env";
 import { defaultOgImage, siteUrl } from "@/lib/seo";
-import { DemoBanner } from "@/components/layout/DemoBanner";
-import { Header } from "@/components/layout/Header";
-import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
-import { Analytics } from "@/components/analytics/Analytics";
-import { Footer } from "@/components/layout/Footer";
-import { FloatingContact } from "@/components/layout/FloatingContact";
-import { RevealObserver } from "@/components/motion/RevealObserver";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -53,20 +46,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} ${cinzel.variable}`}>
-      <body className="min-h-screen font-sans antialiased">
-        <LocalBusinessJsonLd />
-        <DemoBanner />
-        <Header />
-        {children}
-        <Footer />
-        <FloatingContact />
-        <RevealObserver />
-        {/* Without JavaScript, scroll-reveal content must still be visible */}
-        <noscript>
-          <style>{"[data-reveal]{opacity:1}"}</style>
-        </noscript>
-        <Analytics />
-      </body>
+      {/* Header, footer, tracking etc. live in app/(site)/layout.tsx so /studio stays clean */}
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }
