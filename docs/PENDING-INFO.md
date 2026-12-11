@@ -36,4 +36,5 @@ Search the code for `TODO` to find each place.
 
 ## Already decided
 - No email on the site (WhatsApp only).
-- English only. Pricing shown as "From AED XX / m".
+- English only. Prices are NOT shown: "Price on request" + WhatsApp "Get Price" (`siteConfig.showPrices` turns stored prices back on).
+- Demo mode is ON on Vercel (`NEXT_PUBLIC_DEMO_MODE=true`, noindex). Remove it at launch and redeploy.
