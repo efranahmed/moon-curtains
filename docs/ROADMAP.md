@@ -44,7 +44,7 @@ Tick the box when a step is committed.
 
 ## Step 6: Sanity CMS
 - [x] 6a. Packages, Studio at `/studio` (outside the site layout), Product + Category schemas
-- [ ] 6b. Owner: CORS origins in Sanity + project ID/dataset env vars on Vercel
+- [x] 6b. Studio registered for moon-curtains.vercel.app (CORS) + project ID/dataset env vars on Vercel
 - [ ] 6c. Import current products + categories into Sanity
 - [ ] 6d. Site reads products + categories from Sanity (GROQ), `src/data` as fallback
 - [ ] 6e. Gallery, reviews, offer and site-settings schemas
