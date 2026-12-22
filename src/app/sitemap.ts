@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { categories } from "@/data/categories";
-import { products } from "@/data/products";
-import { siteUrl } from "@/lib/seo";
+import { getCategories, getProducts } from "@/lib/catalog";
+import { absoluteUrl, siteUrl } from "@/lib/seo";
 
 // /sitemap.xml: tells Google every public page. Add new routes here (see CLAUDE.md SEO rules).
 // Ad landing pages (/lp/*) are intentionally left out (noindex).
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const [categories, products] = await Promise.all([getCategories(), getProducts()]);
 
   const staticRoutes: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -31,14 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
-      images: [`${siteUrl}${c.image}`],
+      images: [absoluteUrl(c.image)],
     })),
     ...products.map((p) => ({
       url: `${siteUrl}/products/${p.slug}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
-      images: p.images.map((i) => `${siteUrl}${i.src}`),
+      images: p.images.map((i) => absoluteUrl(i.src)),
     })),
   ];
 }

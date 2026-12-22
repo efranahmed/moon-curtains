@@ -4,8 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { siteConfig } from "@/config/site";
-import { categories, getCategory } from "@/data/categories";
-import { productsInCategory } from "@/data/products";
+import { getCategories, getCategory, productsInCategory } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 import { FilterableProducts } from "@/components/product/FilterableProducts";
@@ -17,17 +16,15 @@ import { PageHeader } from "@/components/ui/PageHeader";
 
 type Props = { params: Promise<{ category: string }> };
 
-// Pre-render every category at build time (fast + crawlable).
-// Unknown slugs return a real 404 instead of an empty 200 page (avoids "soft 404s").
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return categories.map((c) => ({ category: c.slug }));
+// Pre-render every category at build time (fast + crawlable). Categories added later in
+// Sanity render on first visit; unknown slugs still return a real 404 (notFound below).
+export async function generateStaticParams() {
+  return (await getCategories()).map((c) => ({ category: c.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category: slug } = await params;
-  const category = getCategory(slug);
+  const category = await getCategory(slug);
   if (!category) return {};
   // Uses the default JPG share image: WhatsApp/Facebook previews do not reliably support WebP.
   return pageMetadata({
@@ -39,10 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { category: slug } = await params;
-  const category = getCategory(slug);
+  const category = await getCategory(slug);
   if (!category) notFound();
 
-  const items = productsInCategory(category.slug);
+  const [items, categories] = await Promise.all([productsInCategory(category.slug), getCategories()]);
   const otherCategories = categories.filter((c) => c.slug !== category.slug);
   const enquiry = whatsappLink(
     `Hi ${siteConfig.name}, I'm interested in ${category.name}. Can you share fabrics and prices?`,

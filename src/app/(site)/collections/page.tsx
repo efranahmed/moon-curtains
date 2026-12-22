@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { categories } from "@/data/categories";
-import { products } from "@/data/products";
+import { getCategories, getProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { FilterableProducts } from "@/components/product/FilterableProducts";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -16,7 +15,8 @@ export const metadata = pageMetadata({
   path: "/collections",
 });
 
-export default function CollectionsPage() {
+export default async function CollectionsPage() {
+  const [categories, products] = await Promise.all([getCategories(), getProducts()]);
   return (
     <main>
       <PageHeader

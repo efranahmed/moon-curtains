@@ -67,6 +67,7 @@ export const product = defineType({
       type: "number",
       description: "Prices are not shown on the website at the moment (Price on request).",
     }),
+    defineField({ name: "showPrice", title: "Show this price (when prices are switched on)", type: "boolean", initialValue: true }),
     defineField({ name: "priceUnit", title: "Price per", type: "string", options: { list: [{ title: "Metre", value: "m" }, { title: "Square metre", value: "sqm" }] }, initialValue: "m" }),
   ],
   preview: { select: { title: "name", subtitle: "code", media: "images.0" } },

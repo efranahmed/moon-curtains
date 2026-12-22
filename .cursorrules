@@ -14,7 +14,7 @@ Read this file fully before every task. It is the single source of truth for how
 ## 2. Stack
 - Next.js (App Router) + React + **TypeScript (strict)**
 - Tailwind CSS v4 (design tokens live in `src/app/globals.css` under `@theme`)
-- Sanity CMS (added in Step 6; until then, data lives in `src/data/*.ts`)
+- Sanity CMS (admin at `/studio`). Products + categories are read through `src/lib/catalog.ts` (Sanity first, `src/data/*.ts` as fallback)
 - Hosting on Vercel. Tracking with Meta Pixel, TikTok Pixel and GA4 (Step 7)
 - Package manager: **npm**
 

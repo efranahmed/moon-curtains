@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { isPriceVisible } from "@/lib/format";
-import { siteUrl } from "@/lib/seo";
+import { absoluteUrl, siteUrl } from "@/lib/seo";
 import type { Category, Product } from "@/types";
 
 // schema.org Product. Offer + unit price only when the price is shown on the page
@@ -15,7 +15,7 @@ export function ProductJsonLd({ product, category }: { product: Product; categor
     name: product.name,
     sku: product.code,
     description: product.description,
-    image: product.images.map((i) => `${siteUrl}${i.src}`),
+    image: product.images.map((i) => absoluteUrl(i.src)),
     brand: { "@type": "Brand", name: siteConfig.name },
     category: category?.name,
     material: product.fabric,

@@ -3,8 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // Sanity CDN will be added here in the CMS step:
-    // remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+    // Product + category photos uploaded in Sanity Studio.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   poweredByHeader: false,
   async headers() {

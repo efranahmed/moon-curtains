@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getCategory } from "@/data/categories";
-import { getProduct, products, relatedProducts } from "@/data/products";
+import { getCategory, getProduct, getProducts, relatedProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -12,16 +11,15 @@ import { Container } from "@/components/ui/Container";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Every product is pre-rendered; unknown slugs are real 404s.
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+// Every product is pre-rendered; products added later in Sanity render on first visit.
+// Unknown slugs are real 404s (notFound below).
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) return {};
   return pageMetadata({
     title: `${product.name} in Dubai`,
@@ -32,11 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) notFound();
 
-  const category = getCategory(product.categorySlug);
-  const related = relatedProducts(product);
+  const [category, related] = await Promise.all([getCategory(product.categorySlug), relatedProducts(product)]);
 
   return (
     <main>

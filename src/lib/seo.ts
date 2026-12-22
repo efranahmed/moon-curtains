@@ -5,6 +5,11 @@ import { isDemoMode } from "@/lib/env";
 /** Absolute site URL without trailing slash. Set NEXT_PUBLIC_SITE_URL in production. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url).replace(/\/$/, "");
 
+/** Turns "/images/x.webp" into a full URL; full URLs (e.g. Sanity CDN photos) pass through. */
+export function absoluteUrl(src: string): string {
+  return /^https?:\/\//.test(src) ? src : `${siteUrl}${src}`;
+}
+
 export const defaultOgImage = {
   url: "/images/brand/og-image.jpg",
   width: 1200,

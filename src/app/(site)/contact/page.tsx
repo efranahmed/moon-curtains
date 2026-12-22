@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { getCategories } from "@/lib/catalog";
 import { Showroom } from "@/components/sections/home/Showroom";
 import { Container } from "@/components/ui/Container";
 import { ChevronRightIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const categories = await getCategories();
   const { contact } = siteConfig;
 
   const methods = [
@@ -91,7 +93,7 @@ export default function ContactPage() {
             Tell us a little about your windows and we&apos;ll arrange a visit at a time that suits you.
           </p>
           <div className="mt-6">
-            <EnquiryForm />
+            <EnquiryForm styles={categories.map((c) => c.name)} />
           </div>
         </section>
       </Container>

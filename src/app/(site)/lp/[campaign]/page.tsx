@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { campaigns, getCampaign } from "@/data/campaigns";
-import { getProduct } from "@/data/products";
+import { getProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 import type { Product } from "@/types";
@@ -46,7 +46,10 @@ export default async function CampaignLandingPage({ params }: Props) {
   const campaign = getCampaign(slug);
   if (!campaign) notFound();
 
-  const products = campaign.productSlugs.map(getProduct).filter((p): p is Product => Boolean(p));
+  const catalog = await getProducts();
+  const products = campaign.productSlugs
+    .map((s) => catalog.find((p) => p.slug === s))
+    .filter((p): p is Product => Boolean(p));
   // The Ref code tells the shop which advert this customer came from.
   const cta = whatsappLink(
     `Hi ${siteConfig.name}, I saw your ad and I'd like to book a free measurement. (Ref: ${campaign.ref})`,

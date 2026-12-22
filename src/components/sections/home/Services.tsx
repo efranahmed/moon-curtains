@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCategory } from "@/data/categories";
+import { getCategories } from "@/lib/catalog";
 import type { Category } from "@/types";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -20,8 +20,9 @@ const serviceSlugs = [
   "vertical-blinds",
 ];
 
-export function Services() {
-  const services = serviceSlugs.map(getCategory).filter((c): c is Category => Boolean(c));
+export async function Services() {
+  const categories = await getCategories();
+  const services = serviceSlugs.map((s) => categories.find((c) => c.slug === s)).filter((c): c is Category => Boolean(c));
 
   return (
     <section aria-labelledby="services-heading" className="py-14 sm:py-20">

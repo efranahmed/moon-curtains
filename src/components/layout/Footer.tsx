@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { categories } from "@/data/categories";
+import { getCategories } from "@/lib/catalog";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
 import {
@@ -14,11 +14,6 @@ import {
 } from "@/components/ui/Icons";
 import { Logo } from "./Logo";
 
-// First 5 categories, from the same data as the home page grid.
-const footerCategories = categories.slice(0, 5).map((c) => ({
-  label: c.name,
-  href: `/collections/${c.slug}`,
-}));
 
 // Icons always show. Without a URL in siteConfig.socials they render as plain (non-clickable)
 // icons, never as "#" dead links (bad for SEO and UX). Adding the URL makes them links.
@@ -31,8 +26,13 @@ const socialLinks: { label: string; href: string; Icon: typeof InstagramIcon }[]
 const socialIconClass =
   "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-colors";
 
-export function Footer() {
+export async function Footer() {
   const { contact } = siteConfig;
+  // First 5 categories, from the same data as the collections page.
+  const footerCategories = (await getCategories()).slice(0, 5).map((c) => ({
+    label: c.name,
+    href: `/collections/${c.slug}`,
+  }));
   const year = new Date().getFullYear();
 
   return (

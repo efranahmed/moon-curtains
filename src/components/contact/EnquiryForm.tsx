@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
-import { categories } from "@/data/categories";
 import { whatsappLink } from "@/lib/whatsapp";
 import { buttonBase } from "@/components/ui/ButtonLink";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -20,7 +19,8 @@ const LIMITS = { name: 60, message: 500 };
 
 type Errors = Partial<Record<"name" | "area", string>>;
 
-export function EnquiryForm() {
+/** styles = category names for the "Interested in" list (passed from the server page). */
+export function EnquiryForm({ styles }: { styles: string[] }) {
   const [errors, setErrors] = useState<Errors>({});
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -121,8 +121,8 @@ export function EnquiryForm() {
         </label>
         <select id="enq-style" name="style" defaultValue="" className={field}>
           <option value="">Not sure yet, please advise</option>
-          {categories.map((c) => (
-            <option key={c.slug}>{c.name}</option>
+          {styles.map((name) => (
+            <option key={name}>{name}</option>
           ))}
         </select>
       </div>
