@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { gallery } from "@/data/gallery";
+import { getGallery } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 // "Trusted by homes & businesses": slow, endless strip of our real install photos.
 // The list is rendered twice so the CSS marquee can loop seamlessly; the copy is aria-hidden.
-export function TrustedStrip() {
-  const photos = gallery.slice(0, 10);
+export async function TrustedStrip() {
+  const photos = (await getGallery()).slice(0, 10);
 
   return (
     <section aria-labelledby="trusted-heading" className="overflow-hidden bg-white py-14 sm:py-20">

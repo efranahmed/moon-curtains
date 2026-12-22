@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/content";
 import { phoneLink } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -7,14 +8,15 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 // "Visit our showroom": address, hours, directions + an embedded Google Map.
 // The map iframe needs no API key and is lazy-loaded so it never slows the first screen.
-export function Showroom() {
+export async function Showroom() {
   const { contact } = siteConfig;
+  const { hours } = await getSiteSettings();
   const { lat, lng } = contact.coordinates;
   const mapEmbedUrl = `https://www.google.com/maps?q=${lat},${lng}&z=16&hl=en&output=embed`;
 
   const details = [
     { Icon: MapPinIcon, label: "Address", value: contact.address },
-    { Icon: ClockIcon, label: "Opening hours", value: contact.hours },
+    { Icon: ClockIcon, label: "Opening hours", value: hours },
     { Icon: PhoneIcon, label: "Call or WhatsApp", value: contact.phone, href: phoneLink() },
   ];
 

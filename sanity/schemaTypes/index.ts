@@ -1,5 +1,11 @@
 import { category } from "./category";
+import { galleryItem } from "./galleryItem";
+import { offer } from "./offer";
 import { product } from "./product";
+import { siteSettings } from "./siteSettings";
+import { testimonial } from "./testimonial";
 
-// Content types editable in the admin panel. More (gallery, reviews, offer, settings) come later.
-export const schemaTypes = [product, category];
+export const schemaTypes = [product, category, galleryItem, testimonial, offer, siteSettings];
+
+/** One-of-a-kind documents: edited at a fixed id, no "create new" button. */
+export const singletonTypes = new Set(["offer", "siteSettings"]);

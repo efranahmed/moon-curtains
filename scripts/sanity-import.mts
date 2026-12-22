@@ -1,8 +1,8 @@
 // One-off import: copies the current categories + products (src/data) into Sanity, photos included.
 // Run: node scripts/sanity-import.mts
 // Needs SANITY_API_TOKEN (Editor) in .env.local. The token is read here only and never printed.
-// Safe to re-run: documents use fixed ids (category-<slug>, product-<slug>) and are replaced,
-// and each photo is uploaded once per run (Sanity also de-duplicates identical files).
+// Safe to re-run: documents use fixed ids (category-<slug>, product-<slug>) and createIfNotExists,
+// so anything the shop has edited in /studio is never overwritten. Sanity de-duplicates photo files.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "next-sanity";
@@ -39,7 +39,7 @@ const image = async (src: string, alt: string) => ({
 console.log(`Importing into ${projectId}/${dataset}`);
 
 for (const [i, c] of categories.entries()) {
-  await client.createOrReplace({
+  await client.createIfNotExists({
     _id: `category-${c.slug}`,
     _type: "category",
     name: c.name,
@@ -52,7 +52,7 @@ for (const [i, c] of categories.entries()) {
 }
 
 for (const p of products) {
-  await client.createOrReplace({
+  await client.createIfNotExists({
     _id: `product-${p.slug}`,
     _type: "product",
     name: p.name,

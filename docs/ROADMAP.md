@@ -47,7 +47,7 @@ Tick the box when a step is committed.
 - [x] 6b. Studio registered for moon-curtains.vercel.app (CORS) + project ID/dataset env vars on Vercel
 - [x] 6c. Import current products + categories into Sanity
 - [x] 6d. Site reads products + categories from Sanity (GROQ), `src/data` as fallback
-- [ ] 6e. Gallery, reviews, offer and site-settings schemas
+- [x] 6e. Gallery, reviews, offer and site-settings schemas
 - [ ] 6f. Revalidation webhook (Publish updates the site in seconds)
 - [ ] 6g. Invite the client as an editor
 

@@ -1,7 +1,6 @@
-import { siteConfig } from "@/config/site";
 import { visibleStats } from "@/data/stats";
 import { CountUp } from "@/components/motion/CountUp";
-import { visibleTestimonials } from "@/data/testimonials";
+import { getSiteSettings, getTestimonials } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { ChevronRightIcon, StarIcon } from "@/components/ui/Icons";
@@ -10,12 +9,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 // Customer reviews. Mobile: swipe row. Desktop: grid.
 // Renders nothing when there are no real reviews (placeholders are dev-only, see data file).
 // No Review/AggregateRating JSON-LD until reviews are real (Google policy).
-export function Testimonials() {
-  const reviews = visibleTestimonials();
+export async function Testimonials() {
+  const [reviews, settings] = await Promise.all([getTestimonials(), getSiteSettings()]);
   const stats = visibleStats();
   if (reviews.length === 0) return null;
 
-  const reviewsUrl: string = siteConfig.googleReviewsUrl;
+  const reviewsUrl = settings.googleReviewsUrl;
 
   return (
     <section aria-labelledby="reviews-heading" className="bg-white py-12 sm:py-16">

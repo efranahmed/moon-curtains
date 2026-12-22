@@ -1,13 +1,13 @@
-import { visibleOffer } from "@/data/offer";
+import { getOffer } from "@/lib/content";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 // Promo band: navy with a thin gold frame (premium, no gradients).
-// Renders nothing when there is no (real) offer; see src/data/offer.ts.
-export function OfferBanner() {
-  const offer = visibleOffer();
+// Renders nothing when there is no (real) offer; see src/lib/content.ts.
+export async function OfferBanner() {
+  const offer = await getOffer();
   if (!offer) return null;
 
   return (

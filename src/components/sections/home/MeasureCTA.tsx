@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
-import { visibleOffer } from "@/data/offer";
+import { getOffer } from "@/lib/content";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 // "Get a FREE Home Measurement" band over a photo, with the phone number as an alternative.
-export function MeasureCTA() {
-  const offer = visibleOffer();
+export async function MeasureCTA() {
+  const offer = await getOffer();
 
   return (
     <section aria-labelledby="measure-heading" className="relative isolate overflow-hidden py-16 text-center text-white sm:py-24">

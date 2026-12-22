@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { getCategories } from "@/lib/catalog";
+import { getSiteSettings } from "@/lib/content";
 import { Showroom } from "@/components/sections/home/Showroom";
 import { Container } from "@/components/ui/Container";
 import { ChevronRightIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function ContactPage() {
-  const categories = await getCategories();
+  const [categories, settings] = await Promise.all([getCategories(), getSiteSettings()]);
   const { contact } = siteConfig;
 
   const methods = [
@@ -31,7 +32,7 @@ export default async function ContactPage() {
     {
       Icon: PhoneIcon,
       title: "Call us",
-      text: contact.hours,
+      text: settings.hours,
       action: contact.phone,
       href: phoneLink(),
       external: false,

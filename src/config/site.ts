@@ -1,6 +1,7 @@
 // Single source of truth for business info.
 // Values marked TODO are still placeholders.
-// (In the CMS step, these move to the Sanity "siteSettings" document.)
+// announcement, hours, openingHours, googleReviewsUrl and socials are only DEFAULTS: the shop edits
+// them in Sanity Studio ("Site settings"), read through getSiteSettings() in src/lib/content.ts.
 export const siteConfig = {
   name: "Moon Curtains",
   tagline: "Luxury Curtains Made for Dubai Homes",

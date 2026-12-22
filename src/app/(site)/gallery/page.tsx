@@ -1,4 +1,4 @@
-import { gallery } from "@/data/gallery";
+import { getGallery } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { MasonryGallery } from "@/components/gallery/MasonryGallery";
 import { FinalCTA } from "@/components/sections/home/FinalCTA";
@@ -12,7 +12,8 @@ export const metadata = pageMetadata({
   path: "/gallery",
 });
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const gallery = await getGallery();
   return (
     <main>
       <PageHeader

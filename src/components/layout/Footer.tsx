@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { getCategories } from "@/lib/catalog";
+import { getSiteSettings } from "@/lib/content";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
 import {
@@ -15,19 +16,20 @@ import {
 import { Logo } from "./Logo";
 
 
-// Icons always show. Without a URL in siteConfig.socials they render as plain (non-clickable)
-// icons, never as "#" dead links (bad for SEO and UX). Adding the URL makes them links.
-const socialLinks: { label: string; href: string; Icon: typeof InstagramIcon }[] = [
-  { label: "Instagram", href: siteConfig.socials.instagram, Icon: InstagramIcon },
-  { label: "TikTok", href: siteConfig.socials.tiktok, Icon: TikTokIcon },
-  { label: "Facebook", href: siteConfig.socials.facebook, Icon: FacebookIcon },
-];
 
 const socialIconClass =
   "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-colors";
 
 export async function Footer() {
   const { contact } = siteConfig;
+  const settings = await getSiteSettings();
+  // Icons always show. Without a URL (Sanity "Site settings") they render as plain (non-clickable)
+  // icons, never as "#" dead links (bad for SEO and UX). Adding the URL makes them links.
+  const socialLinks: { label: string; href: string; Icon: typeof InstagramIcon }[] = [
+    { label: "Instagram", href: settings.socials.instagram, Icon: InstagramIcon },
+    { label: "TikTok", href: settings.socials.tiktok, Icon: TikTokIcon },
+    { label: "Facebook", href: settings.socials.facebook, Icon: FacebookIcon },
+  ];
   // First 5 categories, from the same data as the collections page.
   const footerCategories = (await getCategories()).slice(0, 5).map((c) => ({
     label: c.name,
@@ -56,7 +58,7 @@ export async function Footer() {
                     <Icon className="h-5 w-5" />
                   </a>
                 ) : (
-                  // TODO: add the real profile URL in siteConfig.socials
+                  // TODO: add the real profile URL in Sanity "Site settings"
                   <span className={socialIconClass} title={`${label} coming soon`}>
                     <Icon className="h-5 w-5" />
                     <span className="sr-only">{label} (coming soon)</span>
@@ -99,7 +101,7 @@ export async function Footer() {
           </li>
           <li className="flex gap-3">
             <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
-            {contact.hours}
+            {settings.hours}
           </li>
           <li>
             <a href={phoneLink()} className="flex gap-3 hover:text-brand-accent">

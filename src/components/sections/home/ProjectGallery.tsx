@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { featuredGallery, gallery } from "@/data/gallery";
+import { getFeaturedGallery, getGallery } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { ChevronRightIcon } from "@/components/ui/Icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,7 +7,8 @@ import { ProjectGalleryGrid } from "./ProjectGalleryGrid";
 
 // "Our Work": real installs in a zoomable mosaic (grid + lightbox live in ProjectGalleryGrid).
 // The last tile links to the full gallery (navigation, not another booking CTA).
-export function ProjectGallery() {
+export async function ProjectGallery() {
+  const [gallery, featuredGallery] = await Promise.all([getGallery(), getFeaturedGallery()]);
   return (
     <section aria-labelledby="gallery-heading" className="py-12 sm:py-16">
       <Container>

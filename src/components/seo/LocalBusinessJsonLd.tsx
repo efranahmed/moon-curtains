@@ -1,11 +1,13 @@
 import { siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/seo";
 
 // schema.org LocalBusiness (HomeGoodsStore) so Google understands the shop:
 // name, address, map location, phone, hours. Powers rich results + Google Maps.
-// All values come from siteConfig so they always match the visible site (NAP).
-export function LocalBusinessJsonLd() {
-  const { contact, socials } = siteConfig;
+// Values come from siteConfig + Sanity site settings so they always match the visible site (NAP).
+export async function LocalBusinessJsonLd() {
+  const { contact } = siteConfig;
+  const { openingHours, socials } = await getSiteSettings();
 
   const data = {
     "@context": "https://schema.org",
@@ -36,9 +38,9 @@ export function LocalBusinessJsonLd() {
     areaServed: { "@type": "City", name: "Dubai" },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: contact.openingHours.days,
-      opens: contact.openingHours.opens,
-      closes: contact.openingHours.closes,
+      dayOfWeek: openingHours.days,
+      opens: openingHours.opens,
+      closes: openingHours.closes,
     },
     sameAs: Object.values(socials).filter(Boolean),
   };

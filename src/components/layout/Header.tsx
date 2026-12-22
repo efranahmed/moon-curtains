@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { hasChildren, mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/content";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { buttonBase } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -12,13 +13,14 @@ import { MobileMenu } from "./MobileMenu";
 // Desktop (lg+): Home · About · Curtains ▾ · Blinds ▾ · Contact · phone · [Get A Quote].
 // Dropdowns are CSS-only: open on hover and on keyboard focus (focus-within).
 // Mobile: logo + hamburger (MobileMenu with accordion submenus).
-export function Header() {
+export async function Header() {
+  const { announcement } = await getSiteSettings();
   const quote = whatsappLink(siteConfig.defaultWhatsAppMessage);
 
   return (
     <header className="sticky top-0 z-40">
       <div className="flex items-center justify-center gap-3 bg-brand-dark px-4 py-1.5 text-[11px] font-medium tracking-wide text-white sm:text-xs">
-        <span>{siteConfig.announcement}</span>
+        <span>{announcement}</span>
         <a
           href={quote}
           target="_blank"

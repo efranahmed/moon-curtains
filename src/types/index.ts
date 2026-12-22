@@ -86,3 +86,14 @@ export interface Product {
   /** Short selling points shown as a checklist on the product page. */
   features: string[];
 }
+
+/** Shop-wide settings the owner edits in Sanity ("Site settings"), with siteConfig as defaults. */
+export interface SiteSettings {
+  announcement: string;
+  /** Shown on the site, e.g. "Sat–Thu 10:00–22:00". */
+  hours: string;
+  /** Same hours for Google structured data. */
+  openingHours: { days: string[]; opens: string; closes: string };
+  googleReviewsUrl: string;
+  socials: { instagram: string; tiktok: string; facebook: string };
+}

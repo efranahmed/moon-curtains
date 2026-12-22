@@ -1,11 +1,11 @@
-import { visibleOffer } from "@/data/offer";
+import { getOffer } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { RulerIcon, ToolsIcon } from "@/components/ui/Icons";
 import { BillboardSlider, type BillboardSlide } from "./BillboardSlider";
 
 // Hero: install photos turning like a tri-vision billboard behind a fixed message and two promise badges.
 // No buttons here (owner request): the header "Get a Quote" and floating WhatsApp/Call buttons cover it.
-// If an offer is active (src/data/offer.ts) it is shown as the eyebrow.
+// If an offer is active (Sanity "Current offer", see src/lib/content.ts) it is shown as the eyebrow.
 // TODO: when the owner confirms them, replace the badges with concrete promises
 // (e.g. "X-Year Warranty", "Installed in X Days").
 const slides: BillboardSlide[] = [
@@ -19,8 +19,8 @@ const badges = [
   { Icon: ToolsIcon, label: "Professional", strong: "Installation" },
 ];
 
-export function Hero() {
-  const offer = visibleOffer();
+export async function Hero() {
+  const offer = await getOffer();
 
   return (
     <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-brand-dark">
