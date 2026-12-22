@@ -48,7 +48,7 @@ Tick the box when a step is committed.
 - [x] 6c. Import current products + categories into Sanity
 - [x] 6d. Site reads products + categories from Sanity (GROQ), `src/data` as fallback
 - [x] 6e. Gallery, reviews, offer and site-settings schemas
-- [ ] 6f. Revalidation webhook (Publish updates the site in seconds)
+- [x] 6f. Revalidation webhook (Publish updates the site in seconds) (code done; owner adds the webhook + secret, see docs/PENDING-INFO.md)
 - [ ] 6g. Invite the client as an editor
 
 ## Step 7: SEO + tracking + performance

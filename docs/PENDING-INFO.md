@@ -6,9 +6,9 @@ Search the code for `TODO` to find each place.
 
 ## Must have before launch
 - [ ] **Domain**: owner will buy `.ae` (recommended; may need a trade-license copy). Optionally also buy `.com` and redirect it. Update `url` in `src/config/site.ts` (and `NEXT_PUBLIC_SITE_URL` on Vercel).
-- [ ] **Opening hours**: currently dummy "Sat–Thu 10:00–22:00". Update `hours` + `openingHours` in `src/config/site.ts` (also used by Google structured data).
-- [ ] **Products**: the catalog has 16 DUMMY products (`src/data/products.ts`) with made-up names, codes (MC-W01…), prices and stand-in photos. Replace with real products (name, code, fabric, colors, starting price AED/m or /m², 2+ photos each) before launch.
-- [ ] **Category names**: 8 provisional names in `src/data/categories.ts` (Wave, Sheer, Blackout & Sheer, Classic & Royal, Swag & Valance, Majlis, Pinch Pleat, Vertical Blinds). Confirm, remove any not sold, and add missing ones (Roller/Roman blinds, motorized, rods/tracks?).
+- [ ] **Opening hours**: currently dummy "Sat–Thu 10:00–22:00". Now edited in Sanity Studio → **Site settings** (shown hours + open days/opens/closes for Google).
+- [ ] **Products**: the catalog has 16 DUMMY products (`src/data/products.ts`) with made-up names, codes (MC-W01…), prices and stand-in photos. Replace with real products (name, code, fabric, colors, 2+ photos each) in Sanity Studio → **Product** before launch.
+- [ ] **Category names**: 8 provisional names in `src/data/categories.ts` (Wave, Sheer, Blackout & Sheer, Classic & Royal, Swag & Valance, Majlis, Pinch Pleat, Vertical Blinds). Confirm, remove any not sold, and add missing ones in Sanity Studio → **Category** (the header menu in `src/config/navigation.ts` still needs a code change).
 - [ ] **Trust promises**: confirm free measurement (all of Dubai?), installation included, delivery time ("3–7 days" in How It Works), and reply speed. Files: `TrustBar.tsx`, `HowItWorks.tsx`, `announcement` in `site.ts`.
 - [ ] **FAQ answers**: confirm facts marked `[confirm]` in `src/data/faq.ts`: price ranges, installation included?, motorised option, 3–7 day timing, areas covered, visit length, warranty length.
 - [ ] **Extras offered**: confirm the list on `/custom` (motorised tracks, bent tracks, linings, embroidery).
@@ -21,13 +21,25 @@ Search the code for `TODO` to find each place.
 - [ ] **Accessories range**: confirm tracks, rods, tiebacks, motors, linings (`Accessories.tsx`).
 - [ ] **Phone for calls**: assumed the same as WhatsApp (+971 50 402 6448). Confirm.
 
+## Setup steps for the owner (Sanity admin)
+- [ ] **Instant updates (6f)**. The code is ready (`/api/revalidate`). Until this is set up, Studio changes still appear within ~60 s.
+  1. Make a long random secret (e.g. a password manager's "generate password", 32+ characters). Never paste it in chat or git.
+  2. Vercel → moon-curtains → Settings → Environment Variables → add `SANITY_REVALIDATE_SECRET` = the secret (Production + Preview, type **Secret**). Also add it to `.env.local`.
+  3. sanity.io/manage → project *mooncurtains* → API → Webhooks → Create webhook:
+     Name `Vercel revalidate`, URL `https://moon-curtains.vercel.app/api/revalidate` (the real domain after launch),
+     Dataset `production`, Trigger on Create + Update + Delete, Filter empty, HTTP method POST,
+     API version `v2025-01-01`, Drafts off, Secret = the same secret. Save.
+  4. Vercel → Deployments → Redeploy. Then edit something in /studio, Publish, and reload the site.
+- [ ] **Invite the client (6g)**: sanity.io/manage → project → Members → Invite → the client's email, role **Editor**. Needs the client's email address.
+- [ ] **At launch**: add the real domain in sanity.io/manage → API → CORS origins (Allow credentials) and update the webhook URL.
+
 ## Nice to have (can be added after launch)
-- [ ] **Real customer reviews**: the 4 dummy reviews are dev-only (auto-hidden in production). Add real ones in `src/data/testimonials.ts`.
-- [ ] **Google reviews link**: `googleReviewsUrl` in `src/config/site.ts` shows the "Read our Google reviews" button.
-- [ ] **Social links**: TikTok, Instagram, Facebook URLs in `siteConfig.socials` (icons already shown, not clickable yet).
-- [ ] **Current offer**: the dummy "Free Measurement + Free Installation" offer in `src/data/offer.ts` is dev-only (hidden in production). Add the real offer and remove `placeholder`, or set `currentOffer = null`.
-- [ ] **About story**: the story on `/about` (`src/app/about/page.tsx`) is dummy. Need: founder/owner name (optional), year started, years of experience, team, real project count. Add stats ONLY if true. A team or shop-front photo would help a lot.
-- [ ] **Gallery captions**: Dubai area for each project photo (`src/data/gallery.ts`).
+- [ ] **Real customer reviews**: the 4 dummy reviews are dev-only (auto-hidden in production). Add real ones in Sanity Studio → **Customer review** (the dummies disappear as soon as the first real one is published).
+- [ ] **Google reviews link**: Sanity Studio → Site settings → Google reviews link shows the "Read our Google reviews" button.
+- [ ] **Social links**: TikTok, Instagram, Facebook links in Sanity Studio → Site settings (icons already shown, not clickable yet).
+- [ ] **Current offer**: the dummy "Free Measurement + Free Installation" offer in `src/data/offer.ts` is dev-only (hidden in production). Add the real offer in Sanity Studio → Current offer (switch "Show on website" off when there is none).
+- [ ] **About story**: the story on `/about` (`src/app/(site)/about/page.tsx`) is dummy. Need: founder/owner name (optional), year started, years of experience, team, real project count. Add stats ONLY if true. A team or shop-front photo would help a lot.
+- [ ] **Gallery captions**: Dubai area for each project photo (Sanity Studio → Gallery photo → caption).
 - [ ] **Bedroom photo**: the Shop by Room bedroom card uses a stand-in (`src/data/rooms.ts`).
 - [ ] **Before/After photo pairs**: for a before/after slider.
 - [ ] **Hero video** (optional, later): removed for now in favour of the photo slider. If wanted again, use the ORIGINAL phone video (not via WhatsApp).
