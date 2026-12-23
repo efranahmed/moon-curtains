@@ -58,7 +58,7 @@ Tick the box when a step is committed.
 - [x] Meta Pixel, TikTok Pixel, GA4 + Lead events on WhatsApp/Call clicks (needs IDs)
 - [x] Privacy policy page (legal review pending)
 - [x] Local audit: Accessibility 100, Best Practices 100, SEO 100, CLS 0, 0 npm vulnerabilities, 0 broken links
-- [ ] Re-test Performance with PageSpeed Insights on the live URL (local CPU too unstable to measure)
+- [x] PageSpeed Insights on the live URL (mobile, 23 Dec 2026): Home 100, Collections 99, Product 100; Accessibility + Best Practices 100. SEO shows 69 only because demo mode is noindex: re-test after launch
 
 ## Step 8: Launch
 - [ ] Go through `docs/PENDING-INFO.md` with the owner, one item at a time
