@@ -30,6 +30,7 @@ Search the code for `TODO` to find each place.
      Dataset `production`, Trigger on Create + Update + Delete, Filter empty, HTTP method POST,
      API version `v2025-01-01`, Drafts off, Secret = the same secret. Save.
   4. Vercel → Deployments → Redeploy. Then edit something in /studio, Publish, and reload the site.
+- [ ] **GitHub**: the repo is public and GitHub Pages is on (publishes the README at efranahmed.github.io/moon-curtains). Turn Pages off (repo → Settings → Pages) and consider making the repo private.
 - [ ] **Invite the client (6g)**: sanity.io/manage → project → Members → Invite → the client's email, role **Editor**. Needs the client's email address.
 - [ ] **At launch**: add the real domain in sanity.io/manage → API → CORS origins (Allow credentials) and update the webhook URL.
 
